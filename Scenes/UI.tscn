@@ -20,6 +20,12 @@
 [ext_resource type="Script" uid="uid://c8wx1funfmr3t" path="res://Code/TileMapText.gd" id="16_d1ul7"]
 [ext_resource type="Theme" uid="uid://di8r3j67cqcsp" path="res://DialogueTheme.tres" id="18_13dyv"]
 [ext_resource type="PackedScene" uid="uid://csv7a2aigbi2k" path="res://Scenes/pointer.tscn" id="19_r71lk"]
+[ext_resource type="Script" uid="uid://bqhn0tbnqt5q8" path="res://Code/info_book.gd" id="21_pinj1"]
+[ext_resource type="Texture2D" uid="uid://yie4is614q0d" path="res://Assets/Book.png" id="22_68ajo"]
+[ext_resource type="PackedScene" uid="uid://bvefgqn7pubjf" path="res://Scenes/PageThings/building.tscn" id="23_8blbl"]
+[ext_resource type="FontFile" uid="uid://b0o6y3b020txw" path="res://Assets/Fonts/BBHBogle-Regular.ttf" id="23_iufls"]
+[ext_resource type="PackedScene" uid="uid://5e5ulc28mdkk" path="res://Scenes/PageThings/categories.tscn" id="24_bb0on"]
+[ext_resource type="PackedScene" uid="uid://cjb671tcjohjs" path="res://Scenes/PageThings/cat_buildings.tscn" id="26_8blbl"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_icijx"]
 atlas = ExtResource("2_wi7yl")
@@ -432,6 +438,10 @@ _data = {
 [sub_resource type="LabelSettings" id="LabelSettings_bmxlf"]
 font = ExtResource("11_b1goy")
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_b8rtp"]
+atlas = ExtResource("9_wunin")
+region = Rect2(32, 0, 16, 16)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_bdmmk"]
 atlas = ExtResource("9_wunin")
 region = Rect2(0, 0, 16, 16)
@@ -765,6 +775,39 @@ font_size = 22
 [sub_resource type="AtlasTexture" id="AtlasTexture_gobav"]
 atlas = ExtResource("2_wi7yl")
 region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_612k1"]
+atlas = ExtResource("22_68ajo")
+region = Rect2(0, 0, 136, 98)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gobav"]
+font = ExtResource("23_iufls")
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4un3e"]
+atlas = ExtResource("22_68ajo")
+region = Rect2(4, 4, 64, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_us6mg"]
+atlas = ExtResource("22_68ajo")
+region = Rect2(68, 4, 64, 90)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7oxx8"]
+atlas = ExtResource("22_68ajo")
+region = Rect2(0, 112, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8blbl"]
+atlas = ExtResource("22_68ajo")
+region = Rect2(0, 128, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bb0on"]
+atlas = ExtResource("22_68ajo")
+region = Rect2(0, 144, 24, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wijgc"]
+atlas = ExtResource("22_68ajo")
+region = Rect2(0, 160, 24, 16)
 
 [node name="UI" type="CanvasLayer" unique_id=790133659]
 process_mode = 3
@@ -1505,6 +1548,24 @@ Building_Name = "Fishing Boat"
 layout_mode = 2
 Building_Name = "Seafood Market"
 
+[node name="Gap11" type="Control" parent="UI/Building/Categories/Stores" unique_id=1845939391]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BasicHouse18" parent="UI/Building/Categories/Stores" unique_id=715006404 instance=ExtResource("5_qwshj")]
+layout_mode = 2
+Building_Name = "Luxury Restaurant"
+
+[node name="Gap12" type="Control" parent="UI/Building/Categories/Stores" unique_id=238787987]
+custom_minimum_size = Vector2(68, 68)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="BasicHouse19" parent="UI/Building/Categories/Stores" unique_id=1130272105 instance=ExtResource("5_qwshj")]
+layout_mode = 2
+Building_Name = "Vegetable Farm"
+
 [node name="Energy Industry" type="GridContainer" parent="UI/Building/Categories" unique_id=1200846286]
 visible = false
 layout_mode = 1
@@ -1690,7 +1751,7 @@ mouse_filter = 2
 
 [node name="BasicHouse5" parent="UI/Building/Categories/Transport" unique_id=1702545463 instance=ExtResource("5_qwshj")]
 layout_mode = 2
-Building_Name = "Metro Station"
+Building_Name = "Extra Metro Platform"
 
 [node name="BasicHouse6" parent="UI/Building/Categories/Transport" unique_id=221640052 instance=ExtResource("5_qwshj")]
 layout_mode = 2
@@ -1714,10 +1775,6 @@ Building_Name = "Large Metro Station"
 custom_minimum_size = Vector2(68, 68)
 layout_mode = 2
 mouse_filter = 2
-
-[node name="BasicHouse7" parent="UI/Building/Categories/Transport" unique_id=1049498549 instance=ExtResource("5_qwshj")]
-layout_mode = 2
-Building_Name = "Extra Metro Platform"
 
 [node name="Entertainment" type="GridContainer" parent="UI/Building/Categories" unique_id=50405458]
 visible = false
@@ -2099,6 +2156,21 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 alignment = 2
+
+[node name="Book" type="Button" parent="UI/Toolbar/Box" unique_id=538248654]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+text = "d"
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="UI/Toolbar/Box/Book" unique_id=1911996874]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_b8rtp")
 
 [node name="Achievements" type="Button" parent="UI/Toolbar/Box" unique_id=669922776]
 custom_minimum_size = Vector2(60, 60)
@@ -2875,6 +2947,253 @@ patch_margin_top = 2
 patch_margin_right = 2
 patch_margin_bottom = 2
 
+[node name="InfoBook" type="Control" parent="UI" unique_id=2043286930]
+layout_mode = 1
+anchor_left = 0.2
+anchor_top = 0.1
+anchor_right = 0.8
+anchor_bottom = 0.85
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("21_pinj1")
+
+[node name="BackPage" type="TextureRect" parent="UI/InfoBook" unique_id=62877646]
+z_index = -1
+custom_minimum_size = Vector2(15.845, 0)
+layout_mode = 1
+anchors_preset = -1
+offset_right = 1164.0
+offset_bottom = 810.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+texture = SubResource("AtlasTexture_612k1")
+
+[node name="ContentL" type="Control" parent="UI/InfoBook/BackPage" unique_id=251795448]
+layout_mode = 1
+anchor_left = 0.031
+anchor_top = 0.041
+anchor_right = 0.031
+anchor_bottom = 0.041
+offset_left = 37.0
+offset_top = 28.0
+offset_right = 494.91602
+offset_bottom = 715.58
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="PageNo" type="Label" parent="UI/InfoBook/BackPage/ContentL" unique_id=1531582219]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -38.99994
+offset_right = 13.0
+offset_bottom = 6.1035156e-05
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "4"
+label_settings = SubResource("LabelSettings_gobav")
+
+[node name="Building" parent="UI/InfoBook/BackPage/ContentL" unique_id=2059716188 instance=ExtResource("23_8blbl")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Categories" parent="UI/InfoBook/BackPage/ContentL" unique_id=568918222 instance=ExtResource("24_bb0on")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="CatBuildings" parent="UI/InfoBook/BackPage/ContentL" unique_id=1940698691 instance=ExtResource("26_8blbl")]
+layout_mode = 1
+
+[node name="ContentR" type="Control" parent="UI/InfoBook/BackPage" unique_id=281583184]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 51.0
+offset_top = 62.0
+offset_right = 509.0
+offset_bottom = 748.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="PageNo" type="Label" parent="UI/InfoBook/BackPage/ContentR" unique_id=484530815]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "4"
+label_settings = SubResource("LabelSettings_gobav")
+
+[node name="Building" parent="UI/InfoBook/BackPage/ContentR" unique_id=1163876131 instance=ExtResource("23_8blbl")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Categories" parent="UI/InfoBook/BackPage/ContentR" unique_id=1955521925 instance=ExtResource("24_bb0on")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="CatBuildings" parent="UI/InfoBook/BackPage/ContentR" unique_id=979305519 instance=ExtResource("26_8blbl")]
+layout_mode = 1
+
+[node name="LeftPage" type="TextureRect" parent="UI/InfoBook" unique_id=276826736]
+z_index = 1
+custom_minimum_size = Vector2(15.845, 0)
+layout_mode = 1
+anchors_preset = -1
+offset_left = 35.0
+offset_top = 34.0
+offset_right = 582.0
+offset_bottom = 776.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(1, 0.5)
+texture = SubResource("AtlasTexture_4un3e")
+
+[node name="Content" type="Control" parent="UI/InfoBook/LeftPage" unique_id=1670541180]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 37.0
+offset_top = 28.0
+offset_right = 496.0
+offset_bottom = 714.0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="PageNo" type="Label" parent="UI/InfoBook/LeftPage/Content" unique_id=219965813]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "4"
+label_settings = SubResource("LabelSettings_gobav")
+
+[node name="Building" parent="UI/InfoBook/LeftPage/Content" unique_id=568794052 instance=ExtResource("23_8blbl")]
+layout_mode = 1
+
+[node name="Categories" parent="UI/InfoBook/LeftPage/Content" unique_id=263347249 instance=ExtResource("24_bb0on")]
+visible = false
+layout_mode = 1
+
+[node name="CatBuildings" parent="UI/InfoBook/LeftPage/Content" unique_id=1149061751 instance=ExtResource("26_8blbl")]
+layout_mode = 1
+
+[node name="RightPage" type="TextureRect" parent="UI/InfoBook" unique_id=341794204]
+custom_minimum_size = Vector2(15.845, 0)
+layout_mode = 1
+anchors_preset = -1
+offset_left = 582.0
+offset_top = 35.0
+offset_right = 1129.0
+offset_bottom = 776.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0, 0.5)
+offset_transform_enabled = true
+texture = SubResource("AtlasTexture_us6mg")
+
+[node name="Content" type="Control" parent="UI/InfoBook/RightPage" unique_id=1915215323]
+layout_mode = 1
+anchors_preset = 0
+offset_left = 51.0
+offset_top = 28.0
+offset_right = 508.91602
+offset_bottom = 714.7899
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="PageNo" type="Label" parent="UI/InfoBook/RightPage/Content" unique_id=711183913]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset_ratio = Vector2(0.5, 0.5)
+text = "4"
+label_settings = SubResource("LabelSettings_gobav")
+
+[node name="Building" parent="UI/InfoBook/RightPage/Content" unique_id=122144698 instance=ExtResource("23_8blbl")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Categories" parent="UI/InfoBook/RightPage/Content" unique_id=592382466 instance=ExtResource("24_bb0on")]
+visible = false
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="CatBuildings" parent="UI/InfoBook/RightPage/Content" unique_id=882585257 instance=ExtResource("26_8blbl")]
+layout_mode = 1
+
+[node name="Bookmarks" type="VBoxContainer" parent="UI/InfoBook" unique_id=650669179]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 1130.0
+offset_right = 1226.0
+offset_bottom = 744.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 16
+alignment = 2
+
+[node name="BookMark1" type="TextureRect" parent="UI/InfoBook/Bookmarks" unique_id=1154579738]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+texture = SubResource("AtlasTexture_7oxx8")
+stretch_mode = 4
+
+[node name="BookMark2" type="TextureRect" parent="UI/InfoBook/Bookmarks" unique_id=774442957]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+texture = SubResource("AtlasTexture_8blbl")
+stretch_mode = 4
+
+[node name="BookMark3" type="TextureRect" parent="UI/InfoBook/Bookmarks" unique_id=619518503]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+texture = SubResource("AtlasTexture_bb0on")
+stretch_mode = 4
+
+[node name="BookMark4" type="TextureRect" parent="UI/InfoBook/Bookmarks" unique_id=473789304]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+texture = SubResource("AtlasTexture_wijgc")
+stretch_mode = 4
+
 [connection signal="pressed" from="UI/Tools/Main/HBoxContainer/Select" to="." method="_on_select_pressed"]
 [connection signal="pressed" from="UI/Tools/Main/HBoxContainer/Draw" to="." method="_on_draw_pressed"]
 [connection signal="pressed" from="UI/Tools/Main/HBoxContainer/Destroy" to="." method="_on_destroy_pressed"]
@@ -2886,6 +3205,7 @@ patch_margin_bottom = 2
 [connection signal="mouse_exited" from="UI/CityInfo/Info/Happiness/IconButton" to="." method="_on_icon_button_mouse_exited"]
 [connection signal="mouse_entered" from="UI/CityInfo/Info/IncomePerSecond/IconButton" to="." method="_on_income_mouse_entered"]
 [connection signal="mouse_exited" from="UI/CityInfo/Info/IncomePerSecond/IconButton" to="." method="_on_income_mouse_exited"]
+[connection signal="pressed" from="UI/Toolbar/Box/Book" to="UI/Toolbar" method="_on_book_pressed"]
 [connection signal="pressed" from="UI/Toolbar/Box/Achievements" to="UI/Toolbar" method="_on_achievements_pressed"]
 [connection signal="pressed" from="UI/Achievements/Close" to="." method="_on_close_pressed"]
 [connection signal="next_dialogue" from="UI/Tutorial" to="UI/Tutorial/HBoxContainer/Dialogue/Text" method="skip_dialogue"]

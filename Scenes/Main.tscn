@@ -560,6 +560,11 @@ texture = ExtResource("2_pbw6q")
 15:3/0/texture_origin = Vector2i(-8, -8)
 17:4/0 = 0
 17:5/0 = 0
+8:4/size_in_atlas = Vector2i(2, 1)
+8:4/0 = 0
+8:4/0/texture_origin = Vector2i(-8, 0)
+10:4/0 = 0
+19:5/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_o2ick"]
 sources/0 = SubResource("TileSetAtlasSource_grg3l")
@@ -717,7 +722,6 @@ script = ExtResource("5_pbw6q")
 
 [node name="BuildingPreview" type="TileMapLayer" parent="Builder" unique_id=1164774474]
 modulate = Color(1, 1, 1, 0.5372549)
-position = Vector2(-408, -235)
 scale = Vector2(3, 3)
 tile_set = SubResource("TileSet_o2ick")
 

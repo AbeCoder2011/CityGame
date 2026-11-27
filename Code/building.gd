@@ -241,6 +241,8 @@ func GetBuildingInfo() -> String:
 						out += "[tile x=1 y=0 f=1.5]res://Assets/icons.png[/tile] " + str(v) + " population nearby. ([b]Not sufficient[/b])\n"
 				else:
 					out += "[tile x=1 y=0 f=1.5]res://Assets/icons.png[/tile] " + str(v) + " population nearby.\n"
+			"tourists":
+				out += "[tile x=4 y=2 f=1.5]res://Assets/icons.png[/tile] " + str(v) + " tourists nearby.\n"
 			"base_pop":
 				out += "[tile x=1 y=0 f=1.5]res://Assets/icons.png[/tile] " + str(v) + " base population.\n"
 			"happiness":
@@ -301,12 +303,12 @@ func GetBuildingInfo() -> String:
 				out += "[tile x=1 y=0 f=1.5]res://Assets/icons.png[/tile] " + str(v) + " passengers in total.\n"
 			"power_boost_mult","gets_pop_boost":
 				pass
-			"tourists":
-				out += "[tile x=4 y=2 f=1.5]res://Assets/icons.png[/tile] Houses " + str(v) + " tourists.\n"
 			"fish":
 				out += "[tile x=3 y=2 f=1.5]res://Assets/icons.png[/tile] Receives " + str(v) + " fish.\n"
 			"exoticfish":
 				out += "[tile x=0 y=2 f=1.5]res://Assets/icons.png[/tile] Receives " + str(v) + " exotic fish.\n"
+			"veggies":
+				out += "[tile x=7 y=2 f=1.5]res://Assets/icons.png[/tile] Receives " + str(v) + " veggies.\n"
 			
 			_:
 				printerr("Extra text for " + d + " not found! (value = " + str(v) + ")")
@@ -319,6 +321,8 @@ func GetBuildingInfo() -> String:
 		match d:
 			"population":
 				out += "[tile x=1 y=0 f=1.5]res://Assets/icons.png[/tile] Houses " + str(v) + " people.\n"
+			"tourists":
+				out += "[tile x=4 y=2 f=1.5]res://Assets/icons.png[/tile] Houses " + str(v) + " tourists.\n"
 			"money":
 				out += "[tile x=0 y=0 f=1.5]res://Assets/icons.png[/tile] Earns " + str(Global.GetBigNumber(decimal_v*2)) + "/s\n"
 			"flour":
@@ -335,6 +339,8 @@ func GetBuildingInfo() -> String:
 				out += "[tile x=2 y=2 f=1.5]res://Assets/icons.png[/tile] Makes " + str(v) + " silicon.\n"
 			"sand":
 				out += "[tile x=1 y=2 f=1.5]res://Assets/icons.png[/tile] Mines " + str(v) + " sand.\n"
+			"fish":
+				out += "[tile x=3 y=2 f=1.5]res://Assets/icons.png[/tile] Catches " + str(v) + " fish.\n"
 			"exoticfish":
 				out += "[tile x=3 y=2 f=1.5]res://Assets/icons.png[/tile] Catches " + str(v) + " exotic fish.\n"
 			"nature":
@@ -351,17 +357,19 @@ func GetBuildingInfo() -> String:
 				out += "[tile x=4 y=2 f=1.5]res://Assets/icons.png[/tile] Receives " + str(v) + " tourists.\n"
 			"flights":
 				out += "[tile x=6 y=3 f=1.5]res://Assets/icons.png[/tile] Accomodates " + str(v) + " flights.\n"
+			"veggies":
+				out += "[tile x=7 y=2 f=1.5]res://Assets/icons.png[/tile] Grows " + str(v) + " veggies.\n"
 			_:
 				printerr("Text for " + d + " not found! (value = " + str(v) + ")")
 	return out
 
 
 func _on_visible_screen_entered() -> void:
-	pass#$Sprite.show()
+	pass # $Sprite.show()
 
 
 func _on_visible_screen_exited() -> void:
-	pass#$Sprite.hide()
+	pass # $Sprite.hide()
 
 
 func _on_plane_timer_timeout() -> void:

@@ -1,0 +1,977 @@
+[gd_scene format=3 uid="uid://cjb671tcjohjs"]
+
+[ext_resource type="FontFile" uid="uid://t2li8qxrgvi3" path="res://Assets/Fonts/ShantellSans.ttf" id="1_73gh0"]
+[ext_resource type="Theme" uid="uid://bxh6g7w1rin8c" path="res://InfoBookTheme.tres" id="1_ipgl5"]
+[ext_resource type="Texture2D" uid="uid://chbvr14ee60q1" path="res://Assets/Tilesheets/BuildingTiles/tiles.png" id="2_ipgl5"]
+
+[sub_resource type="GDScript" id="GDScript_tgu54"]
+script/source = "extends VBoxContainer
+
+var start : String
+var end : String
+
+
+
+func InitCategory(start_building:String,end_building:String,cat_name:String):
+	$Title.text = cat_name.capitalize()
+	start = start_building
+	end = end_building
+	# Hide all buttons
+	for n in $H/V.get_children():
+		n.hide()
+	for n in $H/V2.get_children():
+		n.hide()
+	
+	var found = false
+	var i = 0
+	
+	for n in Global.BuildingData.keys():
+		if not found and n == start:
+			found = true
+		if found and n == end:
+			found = false
+			break
+		if found:
+			if i % 2 == 0:
+				$H/V.get_child(floor(float(i) / 2)).show()
+				$H/V.get_child(floor(float(i) / 2)).get_node(\"H/Label\").text = str(n)
+				$H/V.get_child(floor(float(i) / 2)).get_node(\"H/TextureRect\").texture.region = Rect2(Global.BuildingData[n][\"atlas_coords\"],Global.BuildingData[n].get(\"size\",Vector2(1,1)) * 16)  
+			else:
+				$H/V2.get_child(floor(float(i) / 2)).show()
+				$H/V2.get_child(floor(float(i) / 2)).get_node(\"H/Label\").text = str(n)
+				$H/V2.get_child(floor(float(i) / 2)).get_node(\"H/TextureRect\").texture.region = Rect2(Global.BuildingData[n][\"atlas_coords\"],Global.BuildingData[n].get(\"size\",Vector2(1,1)) * 16)  
+				
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_4un3e"]
+font = ExtResource("1_73gh0")
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_73gh0"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="LabelSettings" id="LabelSettings_o2ick"]
+font = ExtResource("1_73gh0")
+font_size = 12
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ipgl5"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubp4k"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_umv3o"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_762h0"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2dx3q"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4d1dq"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nl5a2"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m72bd"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n4r4i"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_irb0r"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vi6ex"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ha2rk"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mxqvn"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6jwvo"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7habl"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dy377"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qgy8g"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjtqc"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hw54"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o81gn"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lxtkl"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dlqm6"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ybi00"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fpk64"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2ick"]
+atlas = ExtResource("2_ipgl5")
+region = Rect2(0, 0, 16, 16)
+
+[node name="CatBuildings" type="VBoxContainer" unique_id=1940698691]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ipgl5")
+script = SubResource("GDScript_tgu54")
+
+[node name="Title" type="Label" parent="." unique_id=994883413]
+layout_mode = 2
+text = "Housing"
+label_settings = SubResource("LabelSettings_4un3e")
+
+[node name="H" type="HBoxContainer" parent="." unique_id=529447328]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="V" type="VBoxContainer" parent="H" unique_id=99620133]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="H/V" unique_id=1241183915]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V/Button" unique_id=980590876]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V/Button/H" unique_id=1593926273]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_73gh0")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V/Button/H" unique_id=1854482095]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button2" type="Button" parent="H/V" unique_id=1270990175]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V/Button2" unique_id=611457484]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V/Button2/H" unique_id=129563407]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_ipgl5")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V/Button2/H" unique_id=2091978284]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button3" type="Button" parent="H/V" unique_id=1933604085]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V/Button3" unique_id=1013114547]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V/Button3/H" unique_id=1847611569]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_ubp4k")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V/Button3/H" unique_id=1649239459]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button4" type="Button" parent="H/V" unique_id=929516687]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V/Button4" unique_id=143697156]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V/Button4/H" unique_id=1198246314]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_umv3o")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V/Button4/H" unique_id=611044847]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button5" type="Button" parent="H/V" unique_id=126282514]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V/Button5" unique_id=919998465]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V/Button5/H" unique_id=238386882]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_762h0")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V/Button5/H" unique_id=2001502231]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button6" type="Button" parent="H/V" unique_id=1984792920]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V/Button6" unique_id=1137990347]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V/Button6/H" unique_id=1555605612]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_2dx3q")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V/Button6/H" unique_id=1395821330]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button7" type="Button" parent="H/V" unique_id=1661535488]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V/Button7" unique_id=1805661822]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V/Button7/H" unique_id=1019512027]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_4d1dq")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V/Button7/H" unique_id=982361686]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button8" type="Button" parent="H/V" unique_id=359516534]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V/Button8" unique_id=1136888612]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V/Button8/H" unique_id=1418469905]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_nl5a2")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V/Button8/H" unique_id=2018711221]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button9" type="Button" parent="H/V" unique_id=436010428]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V/Button9" unique_id=714055282]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V/Button9/H" unique_id=1784198433]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_m72bd")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V/Button9/H" unique_id=683498266]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button10" type="Button" parent="H/V" unique_id=1126449023]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V/Button10" unique_id=1741435171]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V/Button10/H" unique_id=616170373]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_n4r4i")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V/Button10/H" unique_id=286556029]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button11" type="Button" parent="H/V" unique_id=1380497239]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V/Button11" unique_id=1322169769]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V/Button11/H" unique_id=2093932356]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_irb0r")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V/Button11/H" unique_id=2065777466]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button12" type="Button" parent="H/V" unique_id=995952025]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V/Button12" unique_id=2087451546]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V/Button12/H" unique_id=2026872867]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_vi6ex")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V/Button12/H" unique_id=1347605115]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button13" type="Button" parent="H/V" unique_id=80497535]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V/Button13" unique_id=30264195]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V/Button13/H" unique_id=989983414]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_ha2rk")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V/Button13/H" unique_id=1357147506]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(-1, 1)
+text = "Giant Apartment Complex"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="V2" type="VBoxContainer" parent="H" unique_id=1940051631]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Button" type="Button" parent="H/V2" unique_id=771492856]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V2/Button" unique_id=998797004]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V2/Button/H" unique_id=561807457]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_mxqvn")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V2/Button/H" unique_id=852480037]
+layout_mode = 2
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button2" type="Button" parent="H/V2" unique_id=1326349757]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V2/Button2" unique_id=1170501678]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V2/Button2/H" unique_id=808162433]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_6jwvo")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V2/Button2/H" unique_id=2116257402]
+layout_mode = 2
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button3" type="Button" parent="H/V2" unique_id=1119911604]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V2/Button3" unique_id=936753235]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V2/Button3/H" unique_id=1747804781]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_7habl")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V2/Button3/H" unique_id=797356351]
+layout_mode = 2
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button4" type="Button" parent="H/V2" unique_id=1463189263]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V2/Button4" unique_id=1588697779]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V2/Button4/H" unique_id=312406683]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_dy377")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V2/Button4/H" unique_id=1655657218]
+layout_mode = 2
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button5" type="Button" parent="H/V2" unique_id=1143576387]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V2/Button5" unique_id=2022934833]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V2/Button5/H" unique_id=1143629069]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_qgy8g")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V2/Button5/H" unique_id=11552523]
+layout_mode = 2
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button6" type="Button" parent="H/V2" unique_id=1227341]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V2/Button6" unique_id=1687337602]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V2/Button6/H" unique_id=2035778378]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_wjtqc")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V2/Button6/H" unique_id=1780691225]
+layout_mode = 2
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button7" type="Button" parent="H/V2" unique_id=1945249141]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V2/Button7" unique_id=477897870]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V2/Button7/H" unique_id=1589995525]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_3hw54")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V2/Button7/H" unique_id=1932211583]
+layout_mode = 2
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button8" type="Button" parent="H/V2" unique_id=1512298367]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V2/Button8" unique_id=973512808]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V2/Button8/H" unique_id=2035628138]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_o81gn")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V2/Button8/H" unique_id=1100073207]
+layout_mode = 2
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button9" type="Button" parent="H/V2" unique_id=2023453296]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V2/Button9" unique_id=388914091]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V2/Button9/H" unique_id=405313706]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_lxtkl")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V2/Button9/H" unique_id=1393794471]
+layout_mode = 2
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button10" type="Button" parent="H/V2" unique_id=1149089312]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V2/Button10" unique_id=567187636]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V2/Button10/H" unique_id=1955535456]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_dlqm6")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V2/Button10/H" unique_id=1801424302]
+layout_mode = 2
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button11" type="Button" parent="H/V2" unique_id=1631921319]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V2/Button11" unique_id=1442784136]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V2/Button11/H" unique_id=1521215220]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_ybi00")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V2/Button11/H" unique_id=1925498230]
+layout_mode = 2
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button12" type="Button" parent="H/V2" unique_id=923936702]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V2/Button12" unique_id=2059441483]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V2/Button12/H" unique_id=396745002]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_fpk64")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V2/Button12/H" unique_id=1400555879]
+layout_mode = 2
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Button13" type="Button" parent="H/V2" unique_id=516620145]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+offset_transform_scale = Vector2(-1, 1)
+
+[node name="H" type="HBoxContainer" parent="H/V2/Button13" unique_id=1556831698]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="H/V2/Button13/H" unique_id=48704376]
+custom_minimum_size = Vector2(40, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_o2ick")
+expand_mode = 3
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="H/V2/Button13/H" unique_id=878305252]
+layout_mode = 2
+text = "Basic House"
+label_settings = SubResource("LabelSettings_o2ick")

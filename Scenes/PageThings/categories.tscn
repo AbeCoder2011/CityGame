@@ -1,0 +1,258 @@
+[gd_scene format=3 uid="uid://5e5ulc28mdkk"]
+
+[ext_resource type="Theme" uid="uid://bxh6g7w1rin8c" path="res://InfoBookTheme.tres" id="1_qrq7t"]
+[ext_resource type="Texture2D" uid="uid://chbvr14ee60q1" path="res://Assets/Tilesheets/BuildingTiles/tiles.png" id="2_dgqcf"]
+[ext_resource type="FontFile" uid="uid://t2li8qxrgvi3" path="res://Assets/Fonts/ShantellSans.ttf" id="3_xuy2g"]
+
+[sub_resource type="GDScript" id="GDScript_3hipq"]
+script/source = "extends VBoxContainer
+
+var pages = {\"Housing\":10,\"Shops\":15,\"Power\":20,\"Nature\":25,\"Industry\":30,\"Transport\":35,\"Entertainment\":40}
+
+func _ready() -> void:
+	for b in get_children():
+		if b in [\"Title\"]:
+			b.pressed.connect($\"../../..\".FlipToPage())
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_o2ick"]
+font = ExtResource("3_xuy2g")
+font_size = 48
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tb15e"]
+atlas = ExtResource("2_dgqcf")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4un3e"]
+font = ExtResource("3_xuy2g")
+font_size = 30
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvwwb"]
+atlas = ExtResource("2_dgqcf")
+region = Rect2(0, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ekee"]
+atlas = ExtResource("2_dgqcf")
+region = Rect2(0, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0pu8"]
+atlas = ExtResource("2_dgqcf")
+region = Rect2(32, 96, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6maro"]
+atlas = ExtResource("2_dgqcf")
+region = Rect2(0, 160, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45jp6"]
+atlas = ExtResource("2_dgqcf")
+region = Rect2(272, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6a8d"]
+atlas = ExtResource("2_dgqcf")
+region = Rect2(272, 288, 16, 16)
+
+[node name="Categories" type="VBoxContainer" unique_id=568918222]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_constants/separation = 12
+script = SubResource("GDScript_3hipq")
+
+[node name="Title" type="Label" parent="." unique_id=211396991]
+layout_mode = 2
+text = "Building Categories"
+label_settings = SubResource("LabelSettings_o2ick")
+
+[node name="Housing" type="Button" parent="." unique_id=1470593428]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme = ExtResource("1_qrq7t")
+
+[node name="HBox" type="HBoxContainer" parent="Housing" unique_id=1198864216]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="Housing/HBox" unique_id=1096057180]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = SubResource("AtlasTexture_tb15e")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Housing/HBox" unique_id=451937458]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Housing"
+label_settings = SubResource("LabelSettings_4un3e")
+
+[node name="Shops" type="Button" parent="." unique_id=1121618488]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme = ExtResource("1_qrq7t")
+
+[node name="HBox" type="HBoxContainer" parent="Shops" unique_id=419661197]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="Shops/HBox" unique_id=70560734]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = SubResource("AtlasTexture_qvwwb")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Shops/HBox" unique_id=455817788]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Shops"
+label_settings = SubResource("LabelSettings_4un3e")
+
+[node name="Power" type="Button" parent="." unique_id=148844069]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme = ExtResource("1_qrq7t")
+
+[node name="HBox" type="HBoxContainer" parent="Power" unique_id=411331984]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="Power/HBox" unique_id=451035912]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = SubResource("AtlasTexture_8ekee")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Power/HBox" unique_id=180671403]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Power"
+label_settings = SubResource("LabelSettings_4un3e")
+
+[node name="Nature" type="Button" parent="." unique_id=1042193943]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme = ExtResource("1_qrq7t")
+
+[node name="HBox" type="HBoxContainer" parent="Nature" unique_id=4520175]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="Nature/HBox" unique_id=1210426480]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = SubResource("AtlasTexture_j0pu8")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Nature/HBox" unique_id=838256919]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Nature"
+label_settings = SubResource("LabelSettings_4un3e")
+
+[node name="Industry" type="Button" parent="." unique_id=622543179]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme = ExtResource("1_qrq7t")
+
+[node name="HBox" type="HBoxContainer" parent="Industry" unique_id=2112174804]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="Industry/HBox" unique_id=367806825]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = SubResource("AtlasTexture_6maro")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Industry/HBox" unique_id=425716012]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Industry"
+label_settings = SubResource("LabelSettings_4un3e")
+
+[node name="Transport" type="Button" parent="." unique_id=1442965319]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme = ExtResource("1_qrq7t")
+
+[node name="HBox" type="HBoxContainer" parent="Transport" unique_id=1853787019]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="Transport/HBox" unique_id=423598796]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = SubResource("AtlasTexture_45jp6")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Transport/HBox" unique_id=1569815608]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Transport"
+label_settings = SubResource("LabelSettings_4un3e")
+
+[node name="Entertainment" type="Button" parent="." unique_id=285642791]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme = ExtResource("1_qrq7t")
+
+[node name="HBox" type="HBoxContainer" parent="Entertainment" unique_id=451015344]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="Entertainment/HBox" unique_id=563433994]
+custom_minimum_size = Vector2(60, 60)
+layout_mode = 2
+texture = SubResource("AtlasTexture_q6a8d")
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="Entertainment/HBox" unique_id=55264577]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Entertainment"
+label_settings = SubResource("LabelSettings_4un3e")

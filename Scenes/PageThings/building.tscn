@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bvefgqn7pubjf"]
+
+[ext_resource type="Texture2D" uid="uid://chbvr14ee60q1" path="res://Assets/Tilesheets/BuildingTiles/tiles.png" id="1_vyp56"]
+[ext_resource type="Script" uid="uid://c8wx1funfmr3t" path="res://Code/TileMapText.gd" id="2_elveb"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqo6a"]
+atlas = ExtResource("1_vyp56")
+region = Rect2(128, 32, 32, 32)
+
+[node name="Building" type="VBoxContainer" unique_id=2059716188]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="BuildingIcon" type="TextureRect" parent="." unique_id=2017488688]
+custom_minimum_size = Vector2(0, 289.95)
+layout_mode = 2
+texture = SubResource("AtlasTexture_qqo6a")
+stretch_mode = 5
+
+[node name="Desc" type="RichTextLabel" parent="." unique_id=87876244]
+texture_filter = 1
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[font=res://Assets/Fonts/ShantellSans.ttf][color=black][font_size=32]Mall
+Base cost: [img region=0,0,16,16 width=32 height=32]res://Assets/icons.png[/img] 300
+"
+horizontal_alignment = 1
+script = ExtResource("2_elveb")
+source_text = "[font=res://Assets/Fonts/ShantellSans.ttf][color=black][font_size=32]Mall
+Base cost: [tile x=0 y=0 f=2]res://Assets/icons.png[/tile] 300
+"

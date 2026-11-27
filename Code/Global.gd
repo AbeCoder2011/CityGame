@@ -188,6 +188,17 @@ const BuildingData := {
 		"cost": 800000000, # 800M
 		"description": "Sells gems from within [b]five[/b] tiles and sells them to population within [b]five[/b] tiles"
 	},
+	"Vegetable Farm":{
+		"atlas_coords": Vector2i(10,4),
+		"cost": 800000000, # 800M
+		"description": "Sells gems from within [b]five[/b] tiles and sells them to population within [b]five[/b] tiles"
+	},
+	"Luxury Restaurant":{
+		"atlas_coords": Vector2i(8,4),
+		"size": Vector2i(2,1),
+		"cost": 800000000, # 800M
+		"description": "Sells gems from within [b]five[/b] tiles and sells them to population within [b]five[/b] tiles"
+	},
 	
 	# --- Energy Industry
 	"Thermal Power Plant":{
@@ -251,35 +262,6 @@ const BuildingData := {
 		"cost": 9000,
 		"description":"A large park featuring trees, bushes and many paths connecting all parts of the park. Boosts population of the buildings around (within [b]seven[/b] tiles)."
 	},
-	# --- Nature
-	"Small Forest":{
-		"atlas_coords": Vector2i(0,8),
-		"cost": 1000,
-		"description":"A small forest with many trees. What did you expect?"
-	},
-	"Large Forest":{
-		"atlas_coords": Vector2i(1,8),
-		"size": Vector2i(2,2),
-		"cost": 5000,
-		"description":"A huge forest with large, old trees. A rumor says a forest elf lives inside."
-	},
-	"Large Mountain":{
-		"atlas_coords": Vector2i(3,8),
-		"size": Vector2i(2,2),
-		"cost": 200000000,
-		"description":"A huge mountain with snow at the very top. Contains many gemstones, but they are hidden in the rocks..."
-	},
-	"Small Wheatfield":{
-		"atlas_coords": Vector2i(5,8),
-		"cost": 1000,
-		"description":"A small, wild wheatfield. The wheat can be harvested by mills to create flour."
-	},
-	"Large Wheatfield":{
-		"atlas_coords": Vector2i(6,8),
-		"size": Vector2i(2,2),
-		"cost": 5000,
-		"description":"A Large wheatfield spanning as far as the eye can see. The wheat can be harvested by mills to create flour."
-	},
 	# --- Production Industry
 	"Small Factory":{
 		"atlas_coords": Vector2i(0,10),
@@ -320,7 +302,7 @@ const BuildingData := {
 		"nexttoland":true,
 		"description": "Takes fish from all fishing boats on the same body of water within a radius of 15 tiles. Must be placed on water next to land"
 	},
-	# --- Trains
+	# --- Transport
 	"Train Station":{
 		"atlas_coords": Vector2i(18,3),
 		"cost": 50000000, # <- 50M
@@ -333,6 +315,42 @@ const BuildingData := {
 		"can_on_water":true,
 		"description":"A rail which trains can ride on. Used to connect Train Stations to each other."
 	},
+	"Airport Terminal":{
+		"atlas_coords": Vector2i(17,11),
+		"size": Vector2i(2,1),
+		"cost": 500000000000, # 500B
+		"description":"An Airport Terminal for transporting tourists. Takes in flights from runways within [b]one[/b] tile, and transports them to Metro Stations within [b]three[/b] tiles. ",
+	},
+	"Air Traffic Control Tower":{
+		"atlas_coords": Vector2i(18,12),
+		"size": Vector2i(1,2),
+		"cost": 2000000000000, # 2T
+		"description":"Boosts nearby (withing [b]one[/b] tile) Runways, allowing 5x more flights to land. ",
+	},
+	"Airport Runway":{
+		"atlas_coords": Vector2i(19,11),
+		"size": Vector2i(1,3),
+		"cost": 100000000000, # 100B
+		"description":"A small cinema for people to watch movies. Give happiness to population within [b]four[/b] tiles",
+	},
+	"Metro Station":{ # REDUNDANT
+		"atlas_coords": Vector2i(17,4),
+		"size": Vector2i(1,1),
+		"cost": 80000000000, # 80B
+		"description":"A small cinema for people to watch movies. Give happiness to population within [b]four[/b] tiles",
+	},
+	"Large Metro Station":{
+		"atlas_coords": Vector2i(15,3),
+		"size": Vector2i(2,2),
+		"cost": 80000000000, # 80B
+		"description":"A small cinema for people to watch movies. Give happiness to population within [b]four[/b] tiles",
+	},
+	"Extra Metro Platform":{
+		"atlas_coords": Vector2i(17,4),
+		"size": Vector2i(1,1),
+		"cost": 1000000000000, # 1T
+		"description":"Place next to Metro Stations to increase their passenger capacity. ",
+	},
 	# --- Entertainment
 	"Theme Park":{
 		"atlas_coords": Vector2i(18,18),
@@ -344,42 +362,6 @@ const BuildingData := {
 		"atlas_coords": Vector2i(17,18),
 		"cost": 1000000,
 		"description":"A small cinema for people to watch movies. Give happiness to population within [b]four[/b] tiles",
-	},
-	"Airport Terminal":{
-		"atlas_coords": Vector2i(17,11),
-		"size": Vector2i(2,1),
-		"cost": 100000000,
-		"description":"A small cinema for people to watch movies. Give happiness to population within [b]four[/b] tiles",
-	},
-	"Air Traffic Control Tower":{
-		"atlas_coords": Vector2i(18,12),
-		"size": Vector2i(1,2),
-		"cost": 100000000,
-		"description":"A small cinema for people to watch movies. Give happiness to population within [b]four[/b] tiles",
-	},
-	"Airport Runway":{
-		"atlas_coords": Vector2i(19,11),
-		"size": Vector2i(1,3),
-		"cost": 100000000,
-		"description":"A small cinema for people to watch movies. Give happiness to population within [b]four[/b] tiles",
-	},
-	"Metro Station":{ # REDUNDANT
-		"atlas_coords": Vector2i(17,4),
-		"size": Vector2i(1,1),
-		"cost": 1000000000,
-		"description":"A small cinema for people to watch movies. Give happiness to population within [b]four[/b] tiles",
-	},
-	"Large Metro Station":{
-		"atlas_coords": Vector2i(15,3),
-		"size": Vector2i(2,2),
-		"cost": 1000000000,
-		"description":"A small cinema for people to watch movies. Give happiness to population within [b]four[/b] tiles",
-	},
-	"Extra Metro Platform":{
-		"atlas_coords": Vector2i(17,4),
-		"size": Vector2i(1,1),
-		"cost": 1000000,
-		"description":"Place next to Metro Stations to increase their passenger capacity. ",
 	},
 	
 }
@@ -423,7 +405,7 @@ const UnlockRequirements := {
 	"Large Solar Farm": [{"type":"building_count","building":"Small Solar Farm","amount":2}],
  
  	"Small Park": [{"type":"building_count","building":"Pocket Park","amount":2}],
- 	"Fountain Park": [{"type":"money","amount":500}],
+ 	"Fountain Park": [{"type":"money","amount":2000}],
  	"Large Park": [{"type":"population","amount":200}],
  	"Large Forest": [{"type":"building_count","building":"Small Forest","amount":2}],
  	"Large Mountain": [{"type":"money","amount":2000}],
@@ -435,13 +417,20 @@ const UnlockRequirements := {
  	"Mine": [{"type":"building_count","building":"Train Station","amount":3}],
  	"Ore Extractor": [{"type":"building_count","building":"Train Station","amount":3}],
  	"Jewlery Store": [{"type":"building_count","building":"Train Station","amount":3}],
+ 	
+	"Large Metro Station": [{"type":"building_count","building":"Train Station","amount":3}],
+	"Extra Metro Platform": [{"type":"building_count","building":"Train Station","amount":3}],
+	"Air Traffic Control Tower": [{"type":"building_count","building":"Airport Runway","amount":2}],
+	"Airport Terminal": [{"type":"building_count","building":"Train Station","amount":3}],
+	"Airport Runway": [{"type":"building_count","building":"Train Station","amount":3}],
 } 
  
 const ORDER = {
 	["Mill"]:[4,"Bakery","Restaurant"],
 
 	["Animal Farm"]:[4,"Butcher"],
-	["Butcher"]:[4,"Restaurant"],
+	["Butcher"]:[4,"Restaurant","Luxury Restaurant"],
+	["Vegetable Farm"]:[4,"Luxury Restaurant"],
 
 	["Thermal Power Plant","Small Solar Farm","Nuclear Power Plant","Large Thermal Power Plant","Large Solar Farm","Wind Turbine"]:[4,"Transformator Building","Small Factory","Large Factory","Smeltery"],
 
@@ -449,7 +438,7 @@ const ORDER = {
 
 	["Pocket Park","Small Park","Fountain Park","Large Park","Cinema","Theme Park"]:[7,"Basic House","Double House","Small Apartment Complex","Large Apartment Complex","Mega Apartment Complex","Low-Budget Apartment","Giant Apartment Complex"],
 
-	["Small Factory","Large Factory"]:[6,"Small Supermarket","Large Supermarket","Restaurant"],
+	["Small Factory","Large Factory"]:[6,"Small Supermarket","Large Supermarket","Restaurant","Luxury Restaurant"],
 
 	["Basic House","Double House","Small Apartment Complex","Large Apartment Complex","Mega Apartment Complex","Low-Budget Apartment","Giant Apartment Complex"]:[6,"Bakery","Mall","Restaurant","Small Supermarket","Large Supermarket","Jewlery Store","Cafe","Electronics Store","Lumber Mill","Fishing Hut","Seafood Market","Mine","Sand Mine"],
 
@@ -462,7 +451,7 @@ const ORDER = {
 
 	["Fishing Boat"]:[40,"Fishing Dock"],
 	["Fishing Hut","Fishing Dock"]:[4,"Seafood Market"],
-
+	
 	["Train Station"]:[4,"Bakery","Restaurant","Small Supermarket","Large Supermarket","Butcher","Ore Extractor","Jewlery Store","Lumber Mill"],
 
 	["Wind Turbine"]:[5,"Wind Turbine"],
