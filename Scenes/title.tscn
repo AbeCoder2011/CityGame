@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://cttf2gksrqm33" path="res://Assets/Tilesheets/mini-terraintiles.png" id="9_kyk5u"]
 [ext_resource type="Texture2D" uid="uid://bss51o5idel7h" path="res://Assets/area.png" id="10_cwqts"]
 [ext_resource type="Script" uid="uid://c8wx1funfmr3t" path="res://Code/TileMapText.gd" id="12_qh4d7"]
+[ext_resource type="FontFile" uid="uid://c78dy0su1sbh5" path="res://Assets/Fonts/wingdings.ttf" id="17_ps378"]
 
 [sub_resource type="Animation" id="Animation_ekrfg"]
 length = 0.001
@@ -738,7 +739,7 @@ offset_bottom = 187.0
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 5
 bbcode_enabled = true
-text = "hey kajer"
+text = "[font=res://Assets/Fonts/wingdings.ttf]test"
 fit_content = true
 scroll_active = false
 autowrap_mode = 2
@@ -1231,6 +1232,13 @@ libraries/ = SubResource("AnimationLibrary_2qdx2")
 
 [node name="Pause" parent="." unique_id=2017614116 instance=ExtResource("6_2qdx2")]
 layout_mode = 1
+
+[node name="Label" type="Label" parent="." unique_id=971916525]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_fonts/font = ExtResource("17_ps378")
+text = "test"
 
 [connection signal="pressed" from="Main/Vbox/Continue" to="." method="_on_continue_pressed"]
 [connection signal="pressed" from="Main/Vbox/NewGame" to="." method="_on_new_game_pressed"]

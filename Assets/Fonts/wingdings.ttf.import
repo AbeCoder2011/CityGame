@@ -2,13 +2,13 @@
 
 importer="font_data_dynamic"
 type="FontFile"
-uid="uid://bekr8ddb5spy4"
-path="res://.godot/imported/wingding.ttf-1312d0234d524b9a47f986b31821d210.fontdata"
+uid="uid://c78dy0su1sbh5"
+path="res://.godot/imported/wingdings.ttf-6ead666dfc85bcb3a226dbbd2ffc2a20.fontdata"
 
 [deps]
 
-source_file="res://Assets/Fonts/wingding.ttf"
-dest_files=["res://.godot/imported/wingding.ttf-1312d0234d524b9a47f986b31821d210.fontdata"]
+source_file="res://Assets/Fonts/wingdings.ttf"
+dest_files=["res://.godot/imported/wingdings.ttf-6ead666dfc85bcb3a226dbbd2ffc2a20.fontdata"]
 
 [params]
 
