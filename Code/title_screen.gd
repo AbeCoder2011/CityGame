@@ -28,7 +28,7 @@ const SPLASH_TEXTS := [
 	"they don't pay me enough for this",
 	"i use [color=red]arch[color=white] btw",
 	"human, i remember you're [color=red]genocides[color=white]",
-	"[font=res://Assets/Fonts/wingding.ttf]VERY, VERY, INTERESTING",
+	"[font=res://Assets/Fonts/wingdings-regular-1-2_ufonts.com.ttf]VERY, VERY, INTERESTING",
 ]
 
 var Textures = {}
