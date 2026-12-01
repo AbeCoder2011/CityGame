@@ -26,6 +26,9 @@
 [ext_resource type="FontFile" uid="uid://b0o6y3b020txw" path="res://Assets/Fonts/BBHBogle-Regular.ttf" id="23_iufls"]
 [ext_resource type="PackedScene" uid="uid://5e5ulc28mdkk" path="res://Scenes/PageThings/categories.tscn" id="24_bb0on"]
 [ext_resource type="PackedScene" uid="uid://cjb671tcjohjs" path="res://Scenes/PageThings/cat_buildings.tscn" id="26_8blbl"]
+[ext_resource type="Texture2D" uid="uid://bi2gkoa8shxjo" path="res://Assets/Bookcover.png" id="27_8blbl"]
+[ext_resource type="PackedScene" uid="uid://b5d1q3xpn5nqy" path="res://Scenes/preview.tscn" id="27_wijgc"]
+[ext_resource type="FontFile" uid="uid://t2li8qxrgvi3" path="res://Assets/Fonts/ShantellSans.ttf" id="28_bb0on"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_icijx"]
 atlas = ExtResource("2_wi7yl")
@@ -776,14 +779,18 @@ font_size = 22
 atlas = ExtResource("2_wi7yl")
 region = Rect2(0, 32, 16, 16)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_612k1"]
-atlas = ExtResource("22_68ajo")
-region = Rect2(0, 0, 136, 98)
-
 [sub_resource type="LabelSettings" id="LabelSettings_gobav"]
 font = ExtResource("23_iufls")
 font_size = 32
 font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hipq"]
+atlas = ExtResource("22_68ajo")
+region = Rect2(68, 0, 68, 98)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j0pu8"]
+atlas = ExtResource("22_68ajo")
+region = Rect2(0, 0, 68, 98)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4un3e"]
 atlas = ExtResource("22_68ajo")
@@ -793,21 +800,609 @@ region = Rect2(4, 4, 64, 90)
 atlas = ExtResource("22_68ajo")
 region = Rect2(68, 4, 64, 90)
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_7oxx8"]
+[sub_resource type="AtlasTexture" id="AtlasTexture_8ekee"]
 atlas = ExtResource("22_68ajo")
-region = Rect2(0, 112, 24, 16)
+region = Rect2(23, 160, 23, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8blbl"]
 atlas = ExtResource("22_68ajo")
-region = Rect2(0, 128, 24, 16)
+region = Rect2(23, 144, 23, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_bb0on"]
 atlas = ExtResource("22_68ajo")
-region = Rect2(0, 144, 24, 16)
+region = Rect2(0, 112, 23, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_wijgc"]
 atlas = ExtResource("22_68ajo")
-region = Rect2(0, 160, 24, 16)
+region = Rect2(0, 128, 23, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7oxx8"]
+atlas = ExtResource("22_68ajo")
+region = Rect2(0, 144, 23, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yhvps"]
+atlas = ExtResource("22_68ajo")
+region = Rect2(0, 160, 23, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tb15e"]
+atlas = ExtResource("22_68ajo")
+region = Rect2(0, 176, 23, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qvwwb"]
+atlas = ExtResource("22_68ajo")
+region = Rect2(23, 112, 23, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qqo6a"]
+atlas = ExtResource("22_68ajo")
+region = Rect2(23, 128, 23, 16)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4un3e"]
+font = ExtResource("28_bb0on")
+font_size = 43
+font_color = Color(0.4, 0.22352941, 0.19215687, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_bb0on"]
+font = ExtResource("28_bb0on")
+font_size = 25
+font_color = Color(0.4, 0.22352941, 0.19215687, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wijgc"]
+font = ExtResource("28_bb0on")
+font_size = 20
+font_color = Color(0.4, 0.22352941, 0.19215687, 1)
+
+[sub_resource type="Animation" id="Animation_8blbl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackPage:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LeftPage:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RightPage:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("BackPage:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("BackPage:rotation")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("LeftPage:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(35, 34)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("LeftPage:rotation")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("RightPage:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(582, 35)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("RightPage:rotation")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("Bookmarks:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1130, 0)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("Bookmarks:rotation")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("Cover:position")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(582, 0)]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Cover:rotation")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("Cover:visible")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/14/type = "value"
+tracks/14/imported = false
+tracks/14/enabled = true
+tracks/14/path = NodePath("BackPage:offset_bottom")
+tracks/14/interp = 1
+tracks/14/loop_wrap = true
+tracks/14/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [810.0]
+}
+tracks/15/type = "value"
+tracks/15/imported = false
+tracks/15/enabled = true
+tracks/15/path = NodePath("BackPage:offset_right")
+tracks/15/interp = 1
+tracks/15/loop_wrap = true
+tracks/15/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1164.0]
+}
+tracks/16/type = "value"
+tracks/16/imported = false
+tracks/16/enabled = true
+tracks/16/path = NodePath("BackPage:offset_top")
+tracks/16/interp = 1
+tracks/16/loop_wrap = true
+tracks/16/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/17/type = "value"
+tracks/17/imported = false
+tracks/17/enabled = true
+tracks/17/path = NodePath("BackPage:offset_left")
+tracks/17/interp = 1
+tracks/17/loop_wrap = true
+tracks/17/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/18/type = "value"
+tracks/18/imported = false
+tracks/18/enabled = true
+tracks/18/path = NodePath("BackPage:size")
+tracks/18/interp = 1
+tracks/18/loop_wrap = true
+tracks/18/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1164, 810)]
+}
+tracks/19/type = "value"
+tracks/19/imported = false
+tracks/19/enabled = true
+tracks/19/path = NodePath("Bookmarks:visible")
+tracks/19/interp = 1
+tracks/19/loop_wrap = true
+tracks/19/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/20/type = "value"
+tracks/20/imported = false
+tracks/20/enabled = true
+tracks/20/path = NodePath(".:position")
+tracks/20/interp = 1
+tracks/20/loop_wrap = true
+tracks/20/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(388, 108)]
+}
+tracks/21/type = "value"
+tracks/21/imported = false
+tracks/21/enabled = true
+tracks/21/path = NodePath("Cover:scale")
+tracks/21/interp = 1
+tracks/21/loop_wrap = true
+tracks/21/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/22/type = "value"
+tracks/22/imported = false
+tracks/22/enabled = true
+tracks/22/path = NodePath("LeftPage:scale")
+tracks/22/interp = 1
+tracks/22/loop_wrap = true
+tracks/22/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/23/type = "value"
+tracks/23/imported = false
+tracks/23/enabled = true
+tracks/23/path = NodePath("BackPage/LeftBG:position")
+tracks/23/interp = 1
+tracks/23/loop_wrap = true
+tracks/23/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/24/type = "value"
+tracks/24/imported = false
+tracks/24/enabled = true
+tracks/24/path = NodePath("BackPage/LeftBG:rotation")
+tracks/24/interp = 1
+tracks/24/loop_wrap = true
+tracks/24/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/25/type = "value"
+tracks/25/imported = false
+tracks/25/enabled = true
+tracks/25/path = NodePath("BackPage/RightBG:position")
+tracks/25/interp = 1
+tracks/25/loop_wrap = true
+tracks/25/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(582, 0)]
+}
+tracks/26/type = "value"
+tracks/26/imported = false
+tracks/26/enabled = true
+tracks/26/path = NodePath("BackPage/RightBG:rotation")
+tracks/26/interp = 1
+tracks/26/loop_wrap = true
+tracks/26/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/27/type = "value"
+tracks/27/imported = false
+tracks/27/enabled = true
+tracks/27/path = NodePath("BackPage/LeftBG:scale")
+tracks/27/interp = 1
+tracks/27/loop_wrap = true
+tracks/27/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/28/type = "value"
+tracks/28/imported = false
+tracks/28/enabled = true
+tracks/28/path = NodePath("BackPage/RightBG:anchor_left")
+tracks/28/interp = 1
+tracks/28/loop_wrap = true
+tracks/28/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.5]
+}
+tracks/29/type = "value"
+tracks/29/imported = false
+tracks/29/enabled = true
+tracks/29/path = NodePath("BackPage/ContentL:visible")
+tracks/29/interp = 1
+tracks/29/loop_wrap = true
+tracks/29/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/30/type = "value"
+tracks/30/imported = false
+tracks/30/enabled = true
+tracks/30/path = NodePath("BackPage/ContentR:visible")
+tracks/30/interp = 1
+tracks/30/loop_wrap = true
+tracks/30/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_bb0on"]
+resource_name = "open"
+step = 0.01
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("BackPage:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LeftPage:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("RightPage:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Cover:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Bookmarks:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.52),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath(".:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(388, -855), Vector2(388, 108)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("BackPage:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(582, 0), Vector2(0, 0)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("BackPage:size")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(582, 810), Vector2(1164, 810)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Cover:scale")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1e-05, 1)]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("LeftPage:scale")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0.75, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1), Vector2(1, 1)]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("BackPage/LeftBG:scale")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0.75, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1), Vector2(1, 1)]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("BackPage/RightBG:anchor_left")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0.5, 0.0, 0.5]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("BackPage/ContentL:visible")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/13/type = "value"
+tracks/13/imported = false
+tracks/13/enabled = true
+tracks/13/path = NodePath("BackPage/ContentR:visible")
+tracks/13/interp = 1
+tracks/13/loop_wrap = true
+tracks/13/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_wijgc"]
+_data = {
+&"RESET": SubResource("Animation_8blbl"),
+&"open": SubResource("Animation_bb0on")
+}
 
 [node name="UI" type="CanvasLayer" unique_id=790133659]
 process_mode = 3
@@ -2957,17 +3552,16 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("21_pinj1")
 
-[node name="BackPage" type="TextureRect" parent="UI/InfoBook" unique_id=62877646]
+[node name="BackPage" type="Control" parent="UI/InfoBook" unique_id=1382111470]
 z_index = -1
-custom_minimum_size = Vector2(15.845, 0)
+clip_contents = true
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 0
 offset_right = 1164.0
 offset_bottom = 810.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
-texture = SubResource("AtlasTexture_612k1")
 
 [node name="ContentL" type="Control" parent="UI/InfoBook/BackPage" unique_id=251795448]
 layout_mode = 1
@@ -2997,23 +3591,20 @@ text = "4"
 label_settings = SubResource("LabelSettings_gobav")
 
 [node name="Building" parent="UI/InfoBook/BackPage/ContentL" unique_id=2059716188 instance=ExtResource("23_8blbl")]
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
+layout_mode = 1
 
 [node name="Categories" parent="UI/InfoBook/BackPage/ContentL" unique_id=568918222 instance=ExtResource("24_bb0on")]
+visible = false
 layout_mode = 0
-anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 grow_horizontal = 1
 grow_vertical = 1
 
 [node name="CatBuildings" parent="UI/InfoBook/BackPage/ContentL" unique_id=1940698691 instance=ExtResource("26_8blbl")]
+visible = false
 layout_mode = 1
+pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="ContentR" type="Control" parent="UI/InfoBook/BackPage" unique_id=281583184]
 layout_mode = 1
@@ -3042,23 +3633,41 @@ text = "4"
 label_settings = SubResource("LabelSettings_gobav")
 
 [node name="Building" parent="UI/InfoBook/BackPage/ContentR" unique_id=1163876131 instance=ExtResource("23_8blbl")]
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
+layout_mode = 1
 
 [node name="Categories" parent="UI/InfoBook/BackPage/ContentR" unique_id=1955521925 instance=ExtResource("24_bb0on")]
+visible = false
 layout_mode = 0
-anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 grow_horizontal = 1
 grow_vertical = 1
 
 [node name="CatBuildings" parent="UI/InfoBook/BackPage/ContentR" unique_id=979305519 instance=ExtResource("26_8blbl")]
+visible = false
 layout_mode = 1
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="RightBG" type="TextureRect" parent="UI/InfoBook/BackPage" unique_id=1692659898]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = SubResource("AtlasTexture_3hipq")
+
+[node name="LeftBG" type="TextureRect" parent="UI/InfoBook/BackPage" unique_id=2022588931]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset_ratio = Vector2(1, 0.5)
+texture = SubResource("AtlasTexture_j0pu8")
 
 [node name="LeftPage" type="TextureRect" parent="UI/InfoBook" unique_id=276826736]
 z_index = 1
@@ -3099,9 +3708,20 @@ layout_mode = 1
 [node name="Categories" parent="UI/InfoBook/LeftPage/Content" unique_id=263347249 instance=ExtResource("24_bb0on")]
 visible = false
 layout_mode = 1
+anchors_preset = 15
 
 [node name="CatBuildings" parent="UI/InfoBook/LeftPage/Content" unique_id=1149061751 instance=ExtResource("26_8blbl")]
+visible = false
 layout_mode = 1
+pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="Preview" parent="UI/InfoBook/LeftPage/Content" unique_id=1184455577 instance=ExtResource("27_wijgc")]
+layout_mode = 0
+Buildings = Dictionary[String, Vector2i]({
+"Basic House": Vector2i(0, 0),
+"Large Thermal Power Plant": Vector2i(5, 2),
+"Small Supermarket": Vector2i(2, 1)
+})
 
 [node name="RightPage" type="TextureRect" parent="UI/InfoBook" unique_id=341794204]
 custom_minimum_size = Vector2(15.845, 0)
@@ -3140,17 +3760,12 @@ text = "4"
 label_settings = SubResource("LabelSettings_gobav")
 
 [node name="Building" parent="UI/InfoBook/RightPage/Content" unique_id=122144698 instance=ExtResource("23_8blbl")]
-layout_mode = 0
-anchors_preset = 0
-anchor_right = 0.0
-anchor_bottom = 0.0
-grow_horizontal = 1
-grow_vertical = 1
+visible = true
+layout_mode = 1
 
 [node name="Categories" parent="UI/InfoBook/RightPage/Content" unique_id=592382466 instance=ExtResource("24_bb0on")]
 visible = false
 layout_mode = 0
-anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 grow_horizontal = 1
@@ -3158,6 +3773,7 @@ grow_vertical = 1
 
 [node name="CatBuildings" parent="UI/InfoBook/RightPage/Content" unique_id=882585257 instance=ExtResource("26_8blbl")]
 layout_mode = 1
+pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="Bookmarks" type="VBoxContainer" parent="UI/InfoBook" unique_id=650669179]
 layout_mode = 1
@@ -3170,29 +3786,195 @@ grow_vertical = 0
 theme_override_constants/separation = 16
 alignment = 2
 
-[node name="BookMark1" type="TextureRect" parent="UI/InfoBook/Bookmarks" unique_id=1154579738]
+[node name="main" type="Button" parent="UI/InfoBook/Bookmarks" unique_id=1081593605]
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
-texture = SubResource("AtlasTexture_7oxx8")
+flat = true
+
+[node name="Main" type="TextureRect" parent="UI/InfoBook/Bookmarks/main" unique_id=1154579738]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_8ekee")
 stretch_mode = 4
 
-[node name="BookMark2" type="TextureRect" parent="UI/InfoBook/Bookmarks" unique_id=774442957]
+[node name="categories" type="Button" parent="UI/InfoBook/Bookmarks" unique_id=894710319]
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
+flat = true
+
+[node name="Categories" type="TextureRect" parent="UI/InfoBook/Bookmarks/categories" unique_id=774442957]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = SubResource("AtlasTexture_8blbl")
 stretch_mode = 4
 
-[node name="BookMark3" type="TextureRect" parent="UI/InfoBook/Bookmarks" unique_id=619518503]
+[node name="housing" type="Button" parent="UI/InfoBook/Bookmarks" unique_id=212084460]
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
+flat = true
+
+[node name="Housing" type="TextureRect" parent="UI/InfoBook/Bookmarks/housing" unique_id=619518503]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = SubResource("AtlasTexture_bb0on")
 stretch_mode = 4
 
-[node name="BookMark4" type="TextureRect" parent="UI/InfoBook/Bookmarks" unique_id=473789304]
+[node name="shops" type="Button" parent="UI/InfoBook/Bookmarks" unique_id=78837081]
 custom_minimum_size = Vector2(0, 55)
 layout_mode = 2
+flat = true
+
+[node name="Shops" type="TextureRect" parent="UI/InfoBook/Bookmarks/shops" unique_id=473789304]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = SubResource("AtlasTexture_wijgc")
 stretch_mode = 4
+
+[node name="power" type="Button" parent="UI/InfoBook/Bookmarks" unique_id=1351843406]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+flat = true
+
+[node name="Power" type="TextureRect" parent="UI/InfoBook/Bookmarks/power" unique_id=1629325342]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_7oxx8")
+stretch_mode = 4
+
+[node name="nature" type="Button" parent="UI/InfoBook/Bookmarks" unique_id=1603040274]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+flat = true
+
+[node name="Nature" type="TextureRect" parent="UI/InfoBook/Bookmarks/nature" unique_id=1691806077]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_yhvps")
+stretch_mode = 4
+
+[node name="industry" type="Button" parent="UI/InfoBook/Bookmarks" unique_id=869855177]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+flat = true
+
+[node name="Industry" type="TextureRect" parent="UI/InfoBook/Bookmarks/industry" unique_id=279431539]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_tb15e")
+stretch_mode = 4
+
+[node name="transport" type="Button" parent="UI/InfoBook/Bookmarks" unique_id=547014572]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+flat = true
+
+[node name="Transport" type="TextureRect" parent="UI/InfoBook/Bookmarks/transport" unique_id=1674294521]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_qvwwb")
+stretch_mode = 4
+
+[node name="entertainment" type="Button" parent="UI/InfoBook/Bookmarks" unique_id=1418841291]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 2
+flat = true
+
+[node name="Entertainment" type="TextureRect" parent="UI/InfoBook/Bookmarks/entertainment" unique_id=637311290]
+custom_minimum_size = Vector2(0, 55)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("AtlasTexture_qqo6a")
+stretch_mode = 4
+
+[node name="Cover" type="TextureRect" parent="UI/InfoBook" unique_id=1944971799]
+visible = false
+layout_mode = 0
+offset_left = 582.0
+offset_right = 1164.0
+offset_bottom = 810.0
+pivot_offset_ratio = Vector2(0, 0.5)
+texture = ExtResource("27_8blbl")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="UI/InfoBook/Cover" unique_id=862249155]
+layout_mode = 0
+offset_left = 52.0
+offset_top = 178.0
+offset_right = 526.0
+offset_bottom = 297.0
+text = "The Art of 
+Citybuilding"
+label_settings = SubResource("LabelSettings_4un3e")
+horizontal_alignment = 1
+
+[node name="Author" type="Label" parent="UI/InfoBook/Cover" unique_id=1899224646]
+layout_mode = 0
+offset_left = 46.0
+offset_top = 77.0
+offset_right = 520.0
+offset_bottom = 148.0
+text = "By the City Mayor"
+label_settings = SubResource("LabelSettings_bb0on")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Foreword" type="Label" parent="UI/InfoBook/Cover" unique_id=562300444]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 330.0
+offset_right = 528.0
+offset_bottom = 372.0
+text = "With a foreword by the City Mayor"
+label_settings = SubResource("LabelSettings_wijgc")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Open_Close_Anim" type="AnimationPlayer" parent="UI/InfoBook" unique_id=1119330202]
+libraries/ = SubResource("AnimationLibrary_wijgc")
 
 [connection signal="pressed" from="UI/Tools/Main/HBoxContainer/Select" to="." method="_on_select_pressed"]
 [connection signal="pressed" from="UI/Tools/Main/HBoxContainer/Draw" to="." method="_on_draw_pressed"]
@@ -3205,7 +3987,7 @@ stretch_mode = 4
 [connection signal="mouse_exited" from="UI/CityInfo/Info/Happiness/IconButton" to="." method="_on_icon_button_mouse_exited"]
 [connection signal="mouse_entered" from="UI/CityInfo/Info/IncomePerSecond/IconButton" to="." method="_on_income_mouse_entered"]
 [connection signal="mouse_exited" from="UI/CityInfo/Info/IncomePerSecond/IconButton" to="." method="_on_income_mouse_exited"]
-[connection signal="pressed" from="UI/Toolbar/Box/Book" to="UI/Toolbar" method="_on_book_pressed"]
+[connection signal="pressed" from="UI/Toolbar/Box/Book" to="UI/InfoBook/Open_Close_Anim" method="play" binds= ["open"]]
 [connection signal="pressed" from="UI/Toolbar/Box/Achievements" to="UI/Toolbar" method="_on_achievements_pressed"]
 [connection signal="pressed" from="UI/Achievements/Close" to="." method="_on_close_pressed"]
 [connection signal="next_dialogue" from="UI/Tutorial" to="UI/Tutorial/HBoxContainer/Dialogue/Text" method="skip_dialogue"]

@@ -10,12 +10,13 @@ script/source = "extends VBoxContainer
 var start : String
 var end : String
 
-
+var tileset = preload(\"res://Assets/Tilesheets/BuildingTiles/tiles.png\")
 
 func InitCategory(start_building:String,end_building:String,cat_name:String):
 	$Title.text = cat_name.capitalize()
 	start = start_building
 	end = end_building
+		
 	# Hide all buttons
 	for n in $H/V.get_children():
 		n.hide()
@@ -35,12 +36,16 @@ func InitCategory(start_building:String,end_building:String,cat_name:String):
 			if i % 2 == 0:
 				$H/V.get_child(floor(float(i) / 2)).show()
 				$H/V.get_child(floor(float(i) / 2)).get_node(\"H/Label\").text = str(n)
-				$H/V.get_child(floor(float(i) / 2)).get_node(\"H/TextureRect\").texture.region = Rect2(Global.BuildingData[n][\"atlas_coords\"],Global.BuildingData[n].get(\"size\",Vector2(1,1)) * 16)  
+				$H/V.get_child(floor(float(i) / 2)).get_node(\"H/TextureRect\").texture = AtlasTexture.new()
+				$H/V.get_child(floor(float(i) / 2)).get_node(\"H/TextureRect\").texture.atlas = tileset
+				$H/V.get_child(floor(float(i) / 2)).get_node(\"H/TextureRect\").texture.region = Rect2(Global.BuildingData[n][\"atlas_coords\"] * 16,Global.BuildingData[n].get(\"size\",Vector2(1,1)) * 16)  
 			else:
 				$H/V2.get_child(floor(float(i) / 2)).show()
 				$H/V2.get_child(floor(float(i) / 2)).get_node(\"H/Label\").text = str(n)
-				$H/V2.get_child(floor(float(i) / 2)).get_node(\"H/TextureRect\").texture.region = Rect2(Global.BuildingData[n][\"atlas_coords\"],Global.BuildingData[n].get(\"size\",Vector2(1,1)) * 16)  
-				
+				$H/V2.get_child(floor(float(i) / 2)).get_node(\"H/TextureRect\").texture = AtlasTexture.new()
+				$H/V2.get_child(floor(float(i) / 2)).get_node(\"H/TextureRect\").texture.atlas = tileset
+				$H/V2.get_child(floor(float(i) / 2)).get_node(\"H/TextureRect\").texture.region = Rect2(Global.BuildingData[n][\"atlas_coords\"] * 16,Global.BuildingData[n].get(\"size\",Vector2(1,1)) * 16)  
+			i += 1
 "
 
 [sub_resource type="LabelSettings" id="LabelSettings_4un3e"]
@@ -163,6 +168,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+offset_transform_enabled = true
 theme = ExtResource("1_ipgl5")
 script = SubResource("GDScript_tgu54")
 

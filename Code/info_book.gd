@@ -7,21 +7,6 @@ var PageData : Array[String] = [
 	"progression_R",
 	"categories",
 	"categories_R",
-
-	"cat_housing",
-	"cat_housing_R",
-	"cat_shops",
-	"cat_shops_R",
-	"cat_power",
-	"cat_power_R",
-	"cat_nature",
-	"cat_nature_R",
-	"cat_industry",
-	"cat_industry_R",
-	"cat_transport",
-	"cat_transport_R",
-	"cat_entertainment",
-	"cat_entertainment_R",
 ]
 
 var CategoryStarters = {
@@ -31,14 +16,17 @@ var CategoryStarters = {
 	"nature":"Pocket Park",
 	"industry":"Small Factory",
 	"transport":"Train Station",
-	"entertainment":"Theme Park"
+	"entertainment":"Theme Park",
+	"end":"None",
 }
 
+var CategoryPages = {}
 
 var MAX_PAGE = 100
 const BUILDING_PAGE_START = 4
 var PAGE_FLIP_SPEED := 1.0 # No of seconds to flip page
 
+var tileset = preload("res://Assets/Tilesheets/BuildingTiles/tiles.png")
 
 # INCREMENTS BY STEPS OF 2 (one for each side of the page
 var page = 0
@@ -50,17 +38,46 @@ var past_midpoint = false
 func _ready() -> void:
 	SetupBuildingPages()
 	Finish()
+	SetupBookmarks()
 
+func SetupBookmarks():
+	for n : Button in $Bookmarks.get_children():
+		match n.name:
+			"main":
+				n.pressed.connect(FlipToPage.bind(0))
+			"categories":
+				n.pressed.connect(FlipToPage.bind(4))
+			
+			"housing":
+				n.pressed.connect(FlipToPage.bind(CategoryPages["housing"]))
+			"shops":
+				n.pressed.connect(FlipToPage.bind(CategoryPages["shops"]))
+			"power":
+				n.pressed.connect(FlipToPage.bind(CategoryPages["power"]))
+			"nature":
+				n.pressed.connect(FlipToPage.bind(CategoryPages["nature"]))
+			"industry":
+				n.pressed.connect(FlipToPage.bind(CategoryPages["industry"]))
+			"transport":
+				n.pressed.connect(FlipToPage.bind(CategoryPages["transport"]))
+			"entertainment":
+				n.pressed.connect(FlipToPage.bind(CategoryPages["entertainment"]))
+			
+			
+			
+			
+			
 func SetupBuildingPages():
 	for n in Global.BuildingData.keys():
 		if n in ["None"]: # All buildings to exclude from
 			continue 
-		if n in CategoryStarters.keys():
-			PageData.append("cat_" + CategoryStarters[n])
-			PageData.append("cat_" + CategoryStarters[n] + "_R")
+		if n in CategoryStarters.values():
+			CategoryPages[CategoryStarters.find_key(n)] = len(PageData)
+			PageData.append("cat_" + CategoryStarters.find_key(n))
+			PageData.append("cat_" + CategoryStarters.find_key(n) + "_R")
 		PageData.append("building_" + str(n))
 		PageData.append("building_" + str(n) + "_R")
-	MAX_PAGE = len(PageData) + 3
+	MAX_PAGE = len(PageData)
 
 func _process(delta: float) -> void:
 	match flipping:
@@ -105,7 +122,6 @@ func _input(event: InputEvent) -> void:
 
 func Finish():
 	flipping = 0
-	print("NEW PAGE: %d" % page)
 	# reset scales
 	for content in $LeftPage/Content.get_children():
 		content.scale = Vector2.ONE
@@ -148,6 +164,7 @@ func GenerateBuildingText(b:String) -> String:
 	out += "\nBase cost: [tile x=0 y=0 f=2]res://Assets/icons.png[/tile] %s" % Global.GetBigNumber(Global.BuildingData[b]["cost"])
 	return out
 
+
 func RenderPage(content_node:Control,target_page:int):
 	# hide all page contents
 	for node in content_node.get_children():
@@ -155,13 +172,14 @@ func RenderPage(content_node:Control,target_page:int):
 	content_node.get_node("PageNo").show()
 	content_node.get_node("PageNo").text = str(target_page) # Set page number
 	var d : Array = PageData[target_page].split("_")
-	print(d)
 	match d.get(0): 
 		"building":
 			if d[-1] == "R":
 				pass
 			else:
 				content_node.get_node("Building").show()
+				content_node.get_node("Building/BuildingIcon").texture = AtlasTexture.new()
+				content_node.get_node("Building/BuildingIcon").texture.atlas = tileset
 				content_node.get_node("Building/BuildingIcon").texture.region = Rect2(Global.BuildingData[d.get(1)]["atlas_coords"] * 16,Global.BuildingData[d.get(1)].get("size",Vector2i(1,1))*16)
 				content_node.get_node("Building/Desc").source_text = GenerateBuildingText(d.get(1))
 		"categories":
@@ -178,15 +196,13 @@ func RenderPage(content_node:Control,target_page:int):
 				content_node.get_node("CatBuildings").InitCategory(CategoryStarters[d.get(1)],CategoryStarters[end],d.get(1))
 
 func FlipToPage(new_page:int):
+	print("aa")
 	if not 0 <= new_page or not new_page <= MAX_PAGE:
 		return
 	if new_page == page:
 		return
 	flip_var = 0
 	past_midpoint = false
-	page = new_page
-	RenderPage($BackPage/ContentL,page)
-	RenderPage($BackPage/ContentR,page + 1)
 	if new_page > page:
 		flipping = 1
 		$LeftPage.z_index = 0
@@ -195,3 +211,6 @@ func FlipToPage(new_page:int):
 		flipping = -1
 		$LeftPage.z_index = 1
 		$RightPage.z_index = 0
+	page = new_page
+	RenderPage($BackPage/ContentL,page)
+	RenderPage($BackPage/ContentR,page + 1)

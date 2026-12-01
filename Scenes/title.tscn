@@ -729,6 +729,7 @@ expand_mode = 2
 libraries/ = SubResource("AnimationLibrary_wkj73")
 
 [node name="Splash Text" type="RichTextLabel" parent="Base" unique_id=647658384]
+visible = false
 layout_mode = 0
 offset_left = 600.0
 offset_top = 100.0

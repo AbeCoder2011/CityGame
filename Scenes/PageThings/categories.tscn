@@ -7,12 +7,13 @@
 [sub_resource type="GDScript" id="GDScript_3hipq"]
 script/source = "extends VBoxContainer
 
-var pages = {\"Housing\":10,\"Shops\":15,\"Power\":20,\"Nature\":25,\"Industry\":30,\"Transport\":35,\"Entertainment\":40}
-
 func _ready() -> void:
+	await get_tree().process_frame
 	for b in get_children():
-		if b in [\"Title\"]:
-			b.pressed.connect($\"../../..\".FlipToPage())
+		if b.name in [\"Title\"]:
+			continue
+		else:
+			b.pressed.connect($\"../../..\".FlipToPage.bind($\"../../..\".CategoryPages[b.name.to_lower()]))
 "
 
 [sub_resource type="LabelSettings" id="LabelSettings_o2ick"]
@@ -54,7 +55,6 @@ atlas = ExtResource("2_dgqcf")
 region = Rect2(272, 288, 16, 16)
 
 [node name="Categories" type="VBoxContainer" unique_id=568918222]
-anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
