@@ -21,6 +21,7 @@ var CategoryStarters = {
 }
 
 var CategoryPages = {}
+var BuildingPages = {}
 
 var MAX_PAGE = 100
 const BUILDING_PAGE_START = 4
@@ -75,6 +76,7 @@ func SetupBuildingPages():
 			CategoryPages[CategoryStarters.find_key(n)] = len(PageData)
 			PageData.append("cat_" + CategoryStarters.find_key(n))
 			PageData.append("cat_" + CategoryStarters.find_key(n) + "_R")
+		BuildingPages[str(n)] = len(PageData)
 		PageData.append("building_" + str(n))
 		PageData.append("building_" + str(n) + "_R")
 	MAX_PAGE = len(PageData)
@@ -168,14 +170,15 @@ func GenerateBuildingText(b:String) -> String:
 func RenderPage(content_node:Control,target_page:int):
 	# hide all page contents
 	for node in content_node.get_children():
-		node.hide()
-	content_node.get_node("PageNo").show()
+		if not node.name in ["PageNo","NextPage","PrevPage"]:
+			node.hide()
 	content_node.get_node("PageNo").text = str(target_page) # Set page number
 	var d : Array = PageData[target_page].split("_")
 	match d.get(0): 
 		"building":
 			if d[-1] == "R":
-				pass
+				content_node.get_node("BuildingDesc").show()
+				content_node.get_node("BuildingDesc").Update(d.get(1))
 			else:
 				content_node.get_node("Building").show()
 				content_node.get_node("Building/BuildingIcon").texture = AtlasTexture.new()

@@ -33,18 +33,20 @@ func InitCategory(start_building:String,end_building:String,cat_name:String):
 			found = false
 			break
 		if found:
+			var node : Button
 			if i % 2 == 0:
-				$H/V.get_child(floor(float(i) / 2)).show()
-				$H/V.get_child(floor(float(i) / 2)).get_node(\"H/Label\").text = str(n)
-				$H/V.get_child(floor(float(i) / 2)).get_node(\"H/TextureRect\").texture = AtlasTexture.new()
-				$H/V.get_child(floor(float(i) / 2)).get_node(\"H/TextureRect\").texture.atlas = tileset
-				$H/V.get_child(floor(float(i) / 2)).get_node(\"H/TextureRect\").texture.region = Rect2(Global.BuildingData[n][\"atlas_coords\"] * 16,Global.BuildingData[n].get(\"size\",Vector2(1,1)) * 16)  
+				node = $H/V.get_child(floor(float(i) / 2))
 			else:
-				$H/V2.get_child(floor(float(i) / 2)).show()
-				$H/V2.get_child(floor(float(i) / 2)).get_node(\"H/Label\").text = str(n)
-				$H/V2.get_child(floor(float(i) / 2)).get_node(\"H/TextureRect\").texture = AtlasTexture.new()
-				$H/V2.get_child(floor(float(i) / 2)).get_node(\"H/TextureRect\").texture.atlas = tileset
-				$H/V2.get_child(floor(float(i) / 2)).get_node(\"H/TextureRect\").texture.region = Rect2(Global.BuildingData[n][\"atlas_coords\"] * 16,Global.BuildingData[n].get(\"size\",Vector2(1,1)) * 16)  
+				node = $H/V2.get_child(floor(float(i) / 2))
+			
+			node.show()
+			node.get_node(\"H/Label\").text = str(n)
+			node.get_node(\"H/TextureRect\").texture = AtlasTexture.new()
+			node.get_node(\"H/TextureRect\").texture.atlas = tileset
+			node.get_node(\"H/TextureRect\").texture.region = Rect2(Global.BuildingData[n][\"atlas_coords\"] * 16,Global.BuildingData[n].get(\"size\",Vector2(1,1)) * 16)  
+			if node.pressed.is_connected($\"../../..\".FlipToPage):
+				node.pressed.disconnect($\"../../..\".FlipToPage)
+			node.pressed.connect($\"../../..\".FlipToPage.bind($\"../../..\".BuildingPages[str(n)]))
 			i += 1
 "
 

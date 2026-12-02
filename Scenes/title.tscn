@@ -1234,6 +1234,7 @@ libraries/ = SubResource("AnimationLibrary_2qdx2")
 layout_mode = 1
 
 [node name="Label" type="Label" parent="." unique_id=971916525]
+visible = false
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0

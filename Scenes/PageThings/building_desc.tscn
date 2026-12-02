@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://b20rov21jxbxh"]
+
+[ext_resource type="FontFile" uid="uid://t2li8qxrgvi3" path="res://Assets/Fonts/ShantellSans.ttf" id="1_l857a"]
+[ext_resource type="PackedScene" uid="uid://b5d1q3xpn5nqy" path="res://Scenes/preview.tscn" id="2_qmu1a"]
+
+[sub_resource type="GDScript" id="GDScript_wijgc"]
+script/source = "extends VBoxContainer
+
+
+func Update(nam:String):
+	if not InfoBookData.BuildingData.has(nam):
+		printerr(\"%s has no current entry in InfoBookData. Skipping.\" % nam)
+		hide()
+		return
+	var data = InfoBookData.BuildingData[nam]
+	$Title.text = nam
+	$Desc.text = data[\"desc\"]
+	$HBoxContainer/Preview.hide()
+	$HBoxContainer/Preview2.hide()
+	$HBoxContainer/Preview3.hide()
+	if data.has(\"example1\"):
+		$HBoxContainer/Preview.show()
+		$HBoxContainer/Preview.Size = data[\"example1\"][\"size\"]
+		$HBoxContainer/Preview.Map = data[\"example1\"][\"map\"]
+		print(data[\"example1\"][\"buildings\"])
+		$HBoxContainer/Preview.Buildings = data[\"example1\"][\"buildings\"]
+		$HBoxContainer/Preview.Overlays = data[\"example1\"][\"overlays\"]
+		$HBoxContainer/Preview.Arrows = data[\"example1\"][\"arrows\"]
+	if data.has(\"example2\"):
+		$HBoxContainer/Preview2.show()
+		$HBoxContainer/Preview2.Size = data[\"example2\"][\"size\"]
+		$HBoxContainer/Preview2.Map = data[\"example2\"][\"map\"]
+		$HBoxContainer/Preview2.Buildings = data[\"example2\"][\"buildings\"]
+		$HBoxContainer/Preview2.Overlays = data[\"example2\"][\"overlays\"]
+		$HBoxContainer/Preview2.Arrows = data[\"example2\"][\"arrows\"]
+	if data.has(\"example3\"):
+		$HBoxContainer/Preview3.show()
+		$HBoxContainer/Preview3.Size = data[\"example3\"][\"size\"]
+		$HBoxContainer/Preview3.Map = data[\"example3\"][\"map\"]
+		$HBoxContainer/Preview3.Buildings = data[\"example3\"][\"buildings\"]
+		$HBoxContainer/Preview3.Overlays = data[\"example3\"][\"overlays\"]
+		$HBoxContainer/Preview3.Arrows = data[\"example3\"][\"arrows\"]
+	
+"
+
+[sub_resource type="LabelSettings" id="LabelSettings_7oxx8"]
+font = ExtResource("1_l857a")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[node name="BuildingDesc" type="VBoxContainer" unique_id=449264417]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
+script = SubResource("GDScript_wijgc")
+
+[node name="Title" type="Label" parent="." unique_id=941479198]
+layout_mode = 2
+text = "Basic House"
+label_settings = SubResource("LabelSettings_7oxx8")
+
+[node name="Desc" type="RichTextLabel" parent="." unique_id=27019464]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[font=res://Assets/Fonts/ShantellSans.ttf][color=black]The basic house"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1669537136]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Preview" parent="HBoxContainer" unique_id=1184455577 instance=ExtResource("2_qmu1a")]
+visible = false
+custom_minimum_size = Vector2(384, 384)
+custom_maximum_size = Vector2(384, 384)
+layout_mode = 2
+size_flags_horizontal = 3
+Size = 12
+Buildings = Dictionary[Vector2i, String]({
+Vector2i(1, 1): "Basic House",
+Vector2i(2, 2): "Double House",
+Vector2i(4, 4): "Large Park",
+Vector2i(8, 3): "Transformator Building",
+Vector2i(8, 8): "Small Factory"
+})
+Overlays = Dictionary[Vector2i, int]({
+Vector2i(0, 0): 9,
+Vector2i(1, 1): 1
+})
+Arrows = Dictionary[Vector2i, Dictionary]({
+Vector2i(8, 3): {
+"color": Color(0.47058824, 0.2627451, 0.12156863, 1),
+"end": Vector2i(1, 1)
+}
+})
+
+[node name="Preview2" parent="HBoxContainer" unique_id=561102731 instance=ExtResource("2_qmu1a")]
+visible = false
+custom_minimum_size = Vector2(384, 384)
+custom_maximum_size = Vector2(384, 384)
+layout_mode = 2
+size_flags_horizontal = 3
+Size = 12
+Buildings = Dictionary[Vector2i, String]({
+Vector2i(1, 1): "Basic House",
+Vector2i(2, 2): "Double House",
+Vector2i(4, 4): "Large Park",
+Vector2i(8, 3): "Transformator Building",
+Vector2i(8, 8): "Small Factory"
+})
+Overlays = Dictionary[Vector2i, int]({
+Vector2i(0, 0): 9,
+Vector2i(1, 1): 1
+})
+Arrows = Dictionary[Vector2i, Dictionary]({
+Vector2i(8, 3): {
+"color": Color(0.47058824, 0.2627451, 0.12156863, 1),
+"end": Vector2i(1, 1)
+}
+})
+
+[node name="Preview3" parent="HBoxContainer" unique_id=933091861 instance=ExtResource("2_qmu1a")]
+visible = false
+custom_minimum_size = Vector2(384, 384)
+custom_maximum_size = Vector2(384, 384)
+layout_mode = 2
+size_flags_horizontal = 3
+Size = 12
+Buildings = Dictionary[Vector2i, String]({
+Vector2i(1, 1): "Basic House",
+Vector2i(2, 2): "Double House",
+Vector2i(4, 4): "Large Park",
+Vector2i(8, 3): "Transformator Building",
+Vector2i(8, 8): "Small Factory"
+})
+Overlays = Dictionary[Vector2i, int]({
+Vector2i(0, 0): 9,
+Vector2i(1, 1): 1
+})
+Arrows = Dictionary[Vector2i, Dictionary]({
+Vector2i(8, 3): {
+"color": Color(0.47058824, 0.2627451, 0.12156863, 1),
+"end": Vector2i(1, 1)
+}
+})

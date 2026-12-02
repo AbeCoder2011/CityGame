@@ -1,6 +1,8 @@
 @tool
 extends Control
 
+var arrow_texture = preload("res://Assets/arrow.png")
+
 @export_range(1,20) var Size : int = 6:
 	set(value):
 		Size = value
@@ -9,16 +11,29 @@ extends Control
 	set(value):
 		Map = value
 		UpdateMap()
-@export var Buildings : Dictionary[Vector2i,String] = {}:
+@export var Buildings : Dictionary = {}:
 	set(value):
 		Buildings = value
 		Update()
+@export var Overlays : Dictionary = {}:
+	set(value):
+		Overlays = value
+		UpdateOverlays()
+@export var Arrows : Dictionary = {}:
+	set(value):
+		print(value)
+		Arrows = value
+		UpdateArrows()
 
 func Update():
-	for b in Buildings.keys():
-		$Buildings/Buildings.set_cell(Buildings[b],0,Global.BuildingData[b]["atlas_coords"])
+	$Buildings/Buildings.clear()
+	for pos in Buildings:
+		print(Buildings)
+		$Buildings/Buildings.set_cell(pos,0,Global.BuildingData[Buildings[pos]]["atlas_coords"])
 
 func UpdateMap():
+	custom_minimum_size = Vector2(Size * 32,Size * 32)
+	custom_maximum_size = Vector2(Size * 32,Size * 32)
 	size = Vector2(Size * 32,Size * 32)
 	for map in $Maps.get_children():
 		map.hide()
@@ -33,4 +48,41 @@ func UpdateMap():
 			$Maps/Map4.show()
 		5:
 			$Maps/Map5.show()
-	
+
+func UpdateOverlays():
+	for o in $Overlays.get_children():
+		o.queue_free()
+	for overlay in Overlays.keys():
+		print("oooo")
+		var rect : ColorRect = ColorRect.new()
+		rect.color = Color(.5,.5,.5,.6)
+		rect.position = Vector2(overlay * 32) - Vector2(Overlays[overlay] * 32,Overlays[overlay] * 32) - Vector2(2,2)
+		rect.size = Vector2(Overlays[overlay] * 64,Overlays[overlay] * 64) + Vector2(32,32) + Vector2(4,4)
+		rect.pivot_offset_ratio = Vector2(.5,.5)
+		$Overlays.add_child(rect)
+		
+func UpdateArrows():
+	print(Arrows)
+	for n in $Arrows.get_children():
+		n.queue_free()
+	for start in Arrows.keys():
+		var data = Arrows[start]
+		var line : Line2D = Line2D.new()
+		var arrow : TextureRect = TextureRect.new()
+		arrow.texture = arrow_texture
+		arrow.pivot_offset_ratio = Vector2(.5,.5)
+		arrow.size = Vector2(8,8)
+		arrow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		arrow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+		arrow.position = Vector2(data["end"] * 32) + Vector2(8,8)
+		arrow.rotation = Vector2(start).direction_to(data["end"]).angle() + PI
+		print(Vector2(start * 32) + Vector2(16,16))
+		line.add_point(Vector2(data["end"] * 32) + Vector2(16,16))
+		line.add_point(Vector2(start * 32) + Vector2(16,16))
+		line.end_cap_mode = Line2D.LINE_CAP_ROUND
+		line.begin_cap_mode = Line2D.LINE_CAP_ROUND
+		line.width = 2
+		line.add_child(arrow)
+		line.modulate = data.get("color",Color.BLACK)
+		$Arrows.add_child(line)
+		

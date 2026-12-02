@@ -27,7 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://5e5ulc28mdkk" path="res://Scenes/PageThings/categories.tscn" id="24_bb0on"]
 [ext_resource type="PackedScene" uid="uid://cjb671tcjohjs" path="res://Scenes/PageThings/cat_buildings.tscn" id="26_8blbl"]
 [ext_resource type="Texture2D" uid="uid://bi2gkoa8shxjo" path="res://Assets/Bookcover.png" id="27_8blbl"]
-[ext_resource type="PackedScene" uid="uid://b5d1q3xpn5nqy" path="res://Scenes/preview.tscn" id="27_wijgc"]
+[ext_resource type="PackedScene" uid="uid://b20rov21jxbxh" path="res://Scenes/PageThings/building_desc.tscn" id="27_wijgc"]
 [ext_resource type="FontFile" uid="uid://t2li8qxrgvi3" path="res://Assets/Fonts/ShantellSans.ttf" id="28_bb0on"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_icijx"]
@@ -779,11 +779,6 @@ font_size = 22
 atlas = ExtResource("2_wi7yl")
 region = Rect2(0, 32, 16, 16)
 
-[sub_resource type="LabelSettings" id="LabelSettings_gobav"]
-font = ExtResource("23_iufls")
-font_size = 32
-font_color = Color(0, 0, 0, 1)
-
 [sub_resource type="AtlasTexture" id="AtlasTexture_3hipq"]
 atlas = ExtResource("22_68ajo")
 region = Rect2(68, 0, 68, 98)
@@ -791,6 +786,11 @@ region = Rect2(68, 0, 68, 98)
 [sub_resource type="AtlasTexture" id="AtlasTexture_j0pu8"]
 atlas = ExtResource("22_68ajo")
 region = Rect2(0, 0, 68, 98)
+
+[sub_resource type="LabelSettings" id="LabelSettings_gobav"]
+font = ExtResource("23_iufls")
+font_size = 32
+font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_4un3e"]
 atlas = ExtResource("22_68ajo")
@@ -3543,6 +3543,7 @@ patch_margin_right = 2
 patch_margin_bottom = 2
 
 [node name="InfoBook" type="Control" parent="UI" unique_id=2043286930]
+visible = false
 layout_mode = 1
 anchor_left = 0.2
 anchor_top = 0.1
@@ -3562,6 +3563,26 @@ offset_bottom = 810.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="RightBG" type="TextureRect" parent="UI/InfoBook/BackPage" unique_id=1692659898]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = SubResource("AtlasTexture_3hipq")
+
+[node name="LeftBG" type="TextureRect" parent="UI/InfoBook/BackPage" unique_id=2022588931]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset_ratio = Vector2(1, 0.5)
+texture = SubResource("AtlasTexture_j0pu8")
 
 [node name="ContentL" type="Control" parent="UI/InfoBook/BackPage" unique_id=251795448]
 layout_mode = 1
@@ -3606,6 +3627,9 @@ visible = false
 layout_mode = 1
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
+[node name="BuildingDesc" parent="UI/InfoBook/BackPage/ContentL" unique_id=449264417 instance=ExtResource("27_wijgc")]
+layout_mode = 1
+
 [node name="ContentR" type="Control" parent="UI/InfoBook/BackPage" unique_id=281583184]
 layout_mode = 1
 anchors_preset = 5
@@ -3648,26 +3672,8 @@ visible = false
 layout_mode = 1
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="RightBG" type="TextureRect" parent="UI/InfoBook/BackPage" unique_id=1692659898]
+[node name="BuildingDesc" parent="UI/InfoBook/BackPage/ContentR" unique_id=2069275848 instance=ExtResource("27_wijgc")]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.5
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 0
-grow_vertical = 2
-texture = SubResource("AtlasTexture_3hipq")
-
-[node name="LeftBG" type="TextureRect" parent="UI/InfoBook/BackPage" unique_id=2022588931]
-visible = false
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 0.5
-anchor_bottom = 1.0
-grow_horizontal = 0
-grow_vertical = 2
-pivot_offset_ratio = Vector2(1, 0.5)
-texture = SubResource("AtlasTexture_j0pu8")
 
 [node name="LeftPage" type="TextureRect" parent="UI/InfoBook" unique_id=276826736]
 z_index = 1
@@ -3676,12 +3682,13 @@ layout_mode = 1
 anchors_preset = -1
 offset_left = 35.0
 offset_top = 34.0
-offset_right = 582.0
-offset_bottom = 776.0
+offset_right = 583.0
+offset_bottom = 778.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(1, 0.5)
 texture = SubResource("AtlasTexture_4un3e")
+expand_mode = 1
 
 [node name="Content" type="Control" parent="UI/InfoBook/LeftPage" unique_id=1670541180]
 layout_mode = 1
@@ -3715,13 +3722,8 @@ visible = false
 layout_mode = 1
 pivot_offset_ratio = Vector2(0.5, 0.5)
 
-[node name="Preview" parent="UI/InfoBook/LeftPage/Content" unique_id=1184455577 instance=ExtResource("27_wijgc")]
-layout_mode = 0
-Buildings = Dictionary[String, Vector2i]({
-"Basic House": Vector2i(0, 0),
-"Large Thermal Power Plant": Vector2i(5, 2),
-"Small Supermarket": Vector2i(2, 1)
-})
+[node name="BuildingDesc" parent="UI/InfoBook/LeftPage/Content" unique_id=1548373710 instance=ExtResource("27_wijgc")]
+layout_mode = 1
 
 [node name="RightPage" type="TextureRect" parent="UI/InfoBook" unique_id=341794204]
 custom_minimum_size = Vector2(15.845, 0)
@@ -3729,8 +3731,8 @@ layout_mode = 1
 anchors_preset = -1
 offset_left = 582.0
 offset_top = 35.0
-offset_right = 1129.0
-offset_bottom = 776.0
+offset_right = 1130.0
+offset_bottom = 779.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset_ratio = Vector2(0, 0.5)
@@ -3759,6 +3761,28 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 text = "4"
 label_settings = SubResource("LabelSettings_gobav")
 
+[node name="NextPage" type="Button" parent="UI/InfoBook/RightPage/Content" unique_id=128052616]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -52.916016
+offset_top = -32.789917
+offset_right = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="UI/InfoBook/RightPage/Content/NextPage" unique_id=936416299]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
 [node name="Building" parent="UI/InfoBook/RightPage/Content" unique_id=122144698 instance=ExtResource("23_8blbl")]
 visible = true
 layout_mode = 1
@@ -3774,6 +3798,9 @@ grow_vertical = 1
 [node name="CatBuildings" parent="UI/InfoBook/RightPage/Content" unique_id=882585257 instance=ExtResource("26_8blbl")]
 layout_mode = 1
 pivot_offset_ratio = Vector2(0.5, 0.5)
+
+[node name="BuildingDesc" parent="UI/InfoBook/RightPage/Content" unique_id=889200385 instance=ExtResource("27_wijgc")]
+layout_mode = 1
 
 [node name="Bookmarks" type="VBoxContainer" parent="UI/InfoBook" unique_id=650669179]
 layout_mode = 1
