@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://cttf2gksrqm33" path="res://Assets/Tilesheets/mini-terraintiles.png" id="9_kyk5u"]
 [ext_resource type="Texture2D" uid="uid://bss51o5idel7h" path="res://Assets/area.png" id="10_cwqts"]
 [ext_resource type="Script" uid="uid://c8wx1funfmr3t" path="res://Code/TileMapText.gd" id="12_qh4d7"]
-[ext_resource type="FontFile" uid="uid://c78dy0su1sbh5" path="res://Assets/Fonts/wingdings.ttf" id="17_ps378"]
 
 [sub_resource type="Animation" id="Animation_ekrfg"]
 length = 0.001

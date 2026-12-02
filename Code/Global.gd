@@ -302,6 +302,11 @@ const BuildingData := {
 		"nexttoland":true,
 		"description": "Takes fish from all fishing boats on the same body of water within a radius of 15 tiles. Must be placed on water next to land"
 	},
+	"Oil Rig":{
+		"atlas_coords": Vector2i(4,11),
+		"cost": 314159265,
+		"description": "oil",
+	},
 	# --- Transport
 	"Train Station":{
 		"atlas_coords": Vector2i(18,3),

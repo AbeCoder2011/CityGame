@@ -310,6 +310,7 @@ func GetBuildingInfo() -> String:
 			"veggies":
 				out += "[tile x=7 y=2 f=1.5]res://Assets/icons.png[/tile] Receives " + str(v) + " veggies.\n"
 			
+			
 			_:
 				printerr("Extra text for " + d + " not found! (value = " + str(v) + ")")
 
@@ -359,6 +360,8 @@ func GetBuildingInfo() -> String:
 				out += "[tile x=6 y=3 f=1.5]res://Assets/icons.png[/tile] Accomodates " + str(v) + " flights.\n"
 			"veggies":
 				out += "[tile x=7 y=2 f=1.5]res://Assets/icons.png[/tile] Grows " + str(v) + " veggies.\n"
+			"oil":
+				out += "[tile x=7 y=3 f=1.5]res://Assets/icons.png[/tile] Extracting " + str(v) + " Barrels of oil.\n"
 			_:
 				printerr("Text for " + d + " not found! (value = " + str(v) + ")")
 	return out
