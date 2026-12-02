@@ -33,7 +33,7 @@ func get_tile(coords:Vector2i) -> int:
 			res = 7 # Deep Water
 	return res
 func get_hiddenlayer_value(coords: Vector2i) -> float:
-	return hiddenlayer[coords.y + Global.LoadSettings.get("map_size",20) * 6][coords.x + Global.MAP_SIZE.x * 6]
+	return hiddenlayer[coords.y + Global.LoadSettings.get("map_size",20) * 6][coords.x + Global.GameSettings.get("map_size",20) * 6]
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action("reroll_seed") and event.is_pressed():

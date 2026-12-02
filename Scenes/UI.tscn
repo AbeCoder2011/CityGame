@@ -2292,6 +2292,10 @@ Building_Name = "Smeltery"
 layout_mode = 2
 Building_Name = "Fishing Dock"
 
+[node name="BasicHouse7" parent="UI/Building/Categories/Production Industry" unique_id=1943132726 instance=ExtResource("5_qwshj")]
+layout_mode = 2
+Building_Name = "Oil Rig"
+
 [node name="Transport" type="GridContainer" parent="UI/Building/Categories" unique_id=25598216]
 visible = false
 layout_mode = 1
@@ -3543,6 +3547,7 @@ patch_margin_right = 2
 patch_margin_bottom = 2
 
 [node name="InfoBook" type="Control" parent="UI" unique_id=2043286930]
+visible = false
 layout_mode = 1
 anchor_left = 0.2
 anchor_top = 0.1
@@ -3717,11 +3722,8 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="Preview" parent="UI/InfoBook/LeftPage/Content" unique_id=1184455577 instance=ExtResource("27_wijgc")]
 layout_mode = 0
-Buildings = Dictionary[String, Vector2i]({
-"Basic House": Vector2i(0, 0),
-"Large Thermal Power Plant": Vector2i(5, 2),
-"Small Supermarket": Vector2i(2, 1)
-})
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="RightPage" type="TextureRect" parent="UI/InfoBook" unique_id=341794204]
 custom_minimum_size = Vector2(15.845, 0)

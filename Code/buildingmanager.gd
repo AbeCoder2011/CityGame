@@ -302,7 +302,12 @@ func Count_Terrain_Nearby(pos:Vector2i,size:Vector2i, id:int, radius:int, must_b
 			if $"../Terrain".get_tile(Vector2i(x-radius,y-radius)+pos) == id:
 				count += 1
 	return count
-
+func Count_Hiddenlayer_Nearby(pos: Vector2i, radius: int) -> float:
+	var count = 0.0
+	for x in range(1+radius*2):
+		for y in range(1+radius*2):
+			count += $"../Terrain".get_hiddenlayer_value(Vector2i(x-radius,y-radius)+pos)
+	return count
 # Calculates how much some property is in the area
 func SumProperty(pos:Vector2i, size:Vector2i, names:Array, radius:int, prop:String,exclude:Array = [],reuse_debuff=false,dont_reuse=false) -> float:
 	var total = 0.0
@@ -914,5 +919,8 @@ func CalculateBuildingOutput(nam,pos,node) -> Array:
 					MetroUsages[n["pos"]][pos] = tourists
 					break
 			return [{"tourists": tourists}, {}]
+		"Oil Rig":
+			var oil = Count_Hiddenlayer_Nearby(pos,1) * 10
+			return [{"oil":oil}]
 		_:
 			return [{}]
