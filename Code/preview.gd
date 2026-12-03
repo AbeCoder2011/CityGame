@@ -2,6 +2,7 @@
 extends Control
 
 var arrow_texture = preload("res://Assets/arrow.png")
+var line_texture = preload("res://Assets/dot.png")
 
 @export_range(1,20) var Size : int = 6:
 	set(value):
@@ -78,6 +79,8 @@ func UpdateArrows():
 		line.begin_cap_mode = Line2D.LINE_CAP_ROUND
 		line.width = 2
 		line.add_child(arrow)
-		line.modulate = data.get("color",Color.BLACK)
+		line.default_color = data.get("color",Color.BLACK)
+		line.set_texture(line_texture)
+		line.set_texture_mode(Line2D.LINE_TEXTURE_TILE)
 		$Arrows.add_child(line)
 		
