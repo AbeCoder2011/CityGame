@@ -375,7 +375,7 @@ func IndustryPenalty(pos:Vector2i,size:Vector2i) -> float:
 	var thermal = CountNearby(pos,size, ["Thermal Power Plant"], 6)
 	var nuclear = CountNearby(pos,size, ["Nuclear Power Plant"], 8)
 	var large_thermal = CountNearby(pos,size, ["Large Thermal Power Plant"], 8)
-	var sm_factory = CountNearby(pos,size, ["Small Factory"], 8)
+	var sm_factory = CountNearby(pos,size, ["Small Factory"], 6)
 	var large_factory = CountNearby(pos,size, ["Large Factory"], 8)
 	var exponent = thermal + nuclear + (large_thermal * 2) + sm_factory + (large_factory * 4)
 	return 0.7 ** exponent
@@ -494,7 +494,7 @@ func GetHappinessValue(pos:Vector2i,nam:String,node:Node2D) -> int:
 	var pop_ratio = float(around_pop) / float(max(my_pop,1))
 	var boost = clamp(8 / my_pop,.4,4)
 	var calc = min(1 / pop_ratio * boost,1)
-	return min(max((base * calc + (entertainment * 4) + (nature / 8)) * industry,0),300)
+	return min(max((base * calc + (entertainment * 4) + (nature / 4)) * industry,0),300)
 # --- Tick ------------------------------------------------------
 
 func Tick():
@@ -733,7 +733,7 @@ func CalculateBuildingOutput(nam,pos,node) -> Array:
 			var power = SumProperty(pos, size,["Transformator Building"], 8, "power")
 			var nature = SumProperty(pos, size, ["Pocket Park","Small Park","Fountain Park","Large Park"], 7, "nature")
 			var penalty = IndustryPenalty(pos,size)
-			var population_boost = 2 if power > bvvs[nam] * (1 + 0.01 * nature) else 1
+			var population_boost = 2 if power > bvvs[nam] else 1
 			var pop = bvvs[nam] * penalty * population_boost * (1 + 0.01 * nature)
 			var happiness = GetHappinessValue(pos,nam,node) * pop
 			return [{"population": pop},{"base_pop":bvvs[nam],"power_boost":power,"power_boost_mult":population_boost,"industry":penalty,"nature":nature,"happiness":happiness}]

@@ -55,6 +55,7 @@ atlas = ExtResource("2_dgqcf")
 region = Rect2(272, 288, 16, 16)
 
 [node name="Categories" type="VBoxContainer" unique_id=568918222]
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
@@ -69,7 +70,7 @@ text = "Building Categories"
 label_settings = SubResource("LabelSettings_o2ick")
 
 [node name="Housing" type="Button" parent="." unique_id=1470593428]
-custom_minimum_size = Vector2(0, 70)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("1_qrq7t")
 
@@ -84,7 +85,7 @@ grow_vertical = 2
 theme_override_constants/separation = 16
 
 [node name="Icon" type="TextureRect" parent="Housing/HBox" unique_id=1096057180]
-custom_minimum_size = Vector2(60, 60)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 texture = SubResource("AtlasTexture_tb15e")
 stretch_mode = 5
@@ -96,7 +97,7 @@ text = "Housing"
 label_settings = SubResource("LabelSettings_4un3e")
 
 [node name="Shops" type="Button" parent="." unique_id=1121618488]
-custom_minimum_size = Vector2(0, 70)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("1_qrq7t")
 
@@ -111,7 +112,7 @@ grow_vertical = 2
 theme_override_constants/separation = 16
 
 [node name="Icon" type="TextureRect" parent="Shops/HBox" unique_id=70560734]
-custom_minimum_size = Vector2(60, 60)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 texture = SubResource("AtlasTexture_qvwwb")
 stretch_mode = 5
@@ -123,7 +124,7 @@ text = "Shops"
 label_settings = SubResource("LabelSettings_4un3e")
 
 [node name="Power" type="Button" parent="." unique_id=148844069]
-custom_minimum_size = Vector2(0, 70)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("1_qrq7t")
 
@@ -138,7 +139,7 @@ grow_vertical = 2
 theme_override_constants/separation = 16
 
 [node name="Icon" type="TextureRect" parent="Power/HBox" unique_id=451035912]
-custom_minimum_size = Vector2(60, 60)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 texture = SubResource("AtlasTexture_8ekee")
 stretch_mode = 5
@@ -150,7 +151,7 @@ text = "Power"
 label_settings = SubResource("LabelSettings_4un3e")
 
 [node name="Nature" type="Button" parent="." unique_id=1042193943]
-custom_minimum_size = Vector2(0, 70)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("1_qrq7t")
 
@@ -165,7 +166,7 @@ grow_vertical = 2
 theme_override_constants/separation = 16
 
 [node name="Icon" type="TextureRect" parent="Nature/HBox" unique_id=1210426480]
-custom_minimum_size = Vector2(60, 60)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 texture = SubResource("AtlasTexture_j0pu8")
 stretch_mode = 5
@@ -177,7 +178,7 @@ text = "Nature"
 label_settings = SubResource("LabelSettings_4un3e")
 
 [node name="Industry" type="Button" parent="." unique_id=622543179]
-custom_minimum_size = Vector2(0, 70)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("1_qrq7t")
 
@@ -192,7 +193,7 @@ grow_vertical = 2
 theme_override_constants/separation = 16
 
 [node name="Icon" type="TextureRect" parent="Industry/HBox" unique_id=367806825]
-custom_minimum_size = Vector2(60, 60)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 texture = SubResource("AtlasTexture_6maro")
 stretch_mode = 5
@@ -204,7 +205,7 @@ text = "Industry"
 label_settings = SubResource("LabelSettings_4un3e")
 
 [node name="Transport" type="Button" parent="." unique_id=1442965319]
-custom_minimum_size = Vector2(0, 70)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("1_qrq7t")
 
@@ -219,7 +220,7 @@ grow_vertical = 2
 theme_override_constants/separation = 16
 
 [node name="Icon" type="TextureRect" parent="Transport/HBox" unique_id=423598796]
-custom_minimum_size = Vector2(60, 60)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 texture = SubResource("AtlasTexture_45jp6")
 stretch_mode = 5
@@ -231,7 +232,7 @@ text = "Transport"
 label_settings = SubResource("LabelSettings_4un3e")
 
 [node name="Entertainment" type="Button" parent="." unique_id=285642791]
-custom_minimum_size = Vector2(0, 70)
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
 theme = ExtResource("1_qrq7t")
 
@@ -246,7 +247,7 @@ grow_vertical = 2
 theme_override_constants/separation = 16
 
 [node name="Icon" type="TextureRect" parent="Entertainment/HBox" unique_id=563433994]
-custom_minimum_size = Vector2(60, 60)
+custom_minimum_size = Vector2(50, 50)
 layout_mode = 2
 texture = SubResource("AtlasTexture_q6a8d")
 stretch_mode = 5

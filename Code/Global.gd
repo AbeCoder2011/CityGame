@@ -82,7 +82,7 @@ const BuildingData := {
 		"atlas_coords": Vector2i(1,1),
 		"size":Vector2i(2,1),
 		"cost": 400,
-		"description": "A low budget building housing many people. Population does not drop near industry buildings, but it has a fixed happiness rate of 50."
+		"description": "A small hotel on the side of a road. Multiple reviewers "
 	},
 	"Medium Hotel":{
 		"atlas_coords": Vector2i(8,0),

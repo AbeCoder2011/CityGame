@@ -6,28 +6,34 @@
 [sub_resource type="GDScript" id="GDScript_wijgc"]
 script/source = "extends VBoxContainer
 
+#func _process(_delta: float) -> void:
+	#if not name == \"BuildingDesc\":
+		#printerr(\"HELLPPP\")
+	#name = \"BuildingDesc\"
 
 func Update(nam:String):
 	if not InfoBookData.BuildingData.has(nam):
 		printerr(\"%s has no current entry in InfoBookData. Skipping.\" % nam)
 		hide()
 		return
-	var data = InfoBookData.BuildingData[nam]
+	var data :Dictionary= InfoBookData.BuildingData[nam]
 	$Title.text = nam
-	$Desc.text = data[\"desc\"]
+	$Desc.text = \"[font=res://Assets/Fonts/ShantellSans.ttf][color=black]\" + str(data[\"desc\"])
+	
 	$HBoxContainer/Preview.hide()
 	$HBoxContainer/Preview2.hide()
 	$HBoxContainer/Preview3.hide()
 	if data.has(\"example1\"):
 		$HBoxContainer/Preview.show()
+		$HBoxContainer/Preview.offset_transform_scale = Vector2(data[\"example1\"].get(\"scale\",1.0),data[\"example1\"].get(\"scale\",1.0))
 		$HBoxContainer/Preview.Size = data[\"example1\"][\"size\"]
 		$HBoxContainer/Preview.Map = data[\"example1\"][\"map\"]
-		print(data[\"example1\"][\"buildings\"])
 		$HBoxContainer/Preview.Buildings = data[\"example1\"][\"buildings\"]
 		$HBoxContainer/Preview.Overlays = data[\"example1\"][\"overlays\"]
 		$HBoxContainer/Preview.Arrows = data[\"example1\"][\"arrows\"]
 	if data.has(\"example2\"):
 		$HBoxContainer/Preview2.show()
+		$HBoxContainer/Preview2.offset_transform_scale = Vector2(data[\"example2\"].get(\"scale\",1.0),data[\"example2\"].get(\"scale\",1.0))
 		$HBoxContainer/Preview2.Size = data[\"example2\"][\"size\"]
 		$HBoxContainer/Preview2.Map = data[\"example2\"][\"map\"]
 		$HBoxContainer/Preview2.Buildings = data[\"example2\"][\"buildings\"]
@@ -35,12 +41,22 @@ func Update(nam:String):
 		$HBoxContainer/Preview2.Arrows = data[\"example2\"][\"arrows\"]
 	if data.has(\"example3\"):
 		$HBoxContainer/Preview3.show()
+		$HBoxContainer/Preview3.offset_transform_scale = Vector2(data[\"example3\"].get(\"scale\",1.0),data[\"example3\"].get(\"scale\",1.0))
 		$HBoxContainer/Preview3.Size = data[\"example3\"][\"size\"]
 		$HBoxContainer/Preview3.Map = data[\"example3\"][\"map\"]
 		$HBoxContainer/Preview3.Buildings = data[\"example3\"][\"buildings\"]
 		$HBoxContainer/Preview3.Overlays = data[\"example3\"][\"overlays\"]
 		$HBoxContainer/Preview3.Arrows = data[\"example3\"][\"arrows\"]
 	
+
+
+func _on_renamed() -> void:
+	return
+	printerr(\"HELP HELP IK WORDT GERENAMED!@@!@!@!@@!\")
+	printerr(\"HELP HELP IK WORDT GERENAMED!@@!@!@!@@!\")
+	printerr(\"HELP HELP IK WORDT GERENAMED!@@!@!@!@@!\")
+	printerr(\"HELP HELP IK WORDT GERENAMED!@@!@!@!@@!\")
+	printerr(\"HELP HELP IK WORDT GERENAMED!@@!@!@!@@!\")
 "
 
 [sub_resource type="LabelSettings" id="LabelSettings_7oxx8"]
@@ -69,34 +85,35 @@ bbcode_enabled = true
 text = "[font=res://Assets/Fonts/ShantellSans.ttf][color=black]The basic house"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1669537136]
-custom_minimum_size = Vector2(0, 200)
+custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 theme_override_constants/separation = 16
 
 [node name="Preview" parent="HBoxContainer" unique_id=1184455577 instance=ExtResource("2_qmu1a")]
-visible = false
 custom_minimum_size = Vector2(384, 384)
 custom_maximum_size = Vector2(384, 384)
 layout_mode = 2
 size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(0, 1)
 Size = 12
-Buildings = Dictionary[Vector2i, String]({
+Buildings = {
 Vector2i(1, 1): "Basic House",
 Vector2i(2, 2): "Double House",
 Vector2i(4, 4): "Large Park",
 Vector2i(8, 3): "Transformator Building",
 Vector2i(8, 8): "Small Factory"
-})
-Overlays = Dictionary[Vector2i, int]({
+}
+Overlays = {
 Vector2i(0, 0): 9,
 Vector2i(1, 1): 1
-})
-Arrows = Dictionary[Vector2i, Dictionary]({
+}
+Arrows = {
 Vector2i(8, 3): {
 "color": Color(0.47058824, 0.2627451, 0.12156863, 1),
 "end": Vector2i(1, 1)
 }
-})
+}
 
 [node name="Preview2" parent="HBoxContainer" unique_id=561102731 instance=ExtResource("2_qmu1a")]
 visible = false
@@ -104,24 +121,26 @@ custom_minimum_size = Vector2(384, 384)
 custom_maximum_size = Vector2(384, 384)
 layout_mode = 2
 size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(0, 1)
 Size = 12
-Buildings = Dictionary[Vector2i, String]({
+Buildings = {
 Vector2i(1, 1): "Basic House",
 Vector2i(2, 2): "Double House",
 Vector2i(4, 4): "Large Park",
 Vector2i(8, 3): "Transformator Building",
 Vector2i(8, 8): "Small Factory"
-})
-Overlays = Dictionary[Vector2i, int]({
+}
+Overlays = {
 Vector2i(0, 0): 9,
 Vector2i(1, 1): 1
-})
-Arrows = Dictionary[Vector2i, Dictionary]({
+}
+Arrows = {
 Vector2i(8, 3): {
 "color": Color(0.47058824, 0.2627451, 0.12156863, 1),
 "end": Vector2i(1, 1)
 }
-})
+}
 
 [node name="Preview3" parent="HBoxContainer" unique_id=933091861 instance=ExtResource("2_qmu1a")]
 visible = false
@@ -129,21 +148,25 @@ custom_minimum_size = Vector2(384, 384)
 custom_maximum_size = Vector2(384, 384)
 layout_mode = 2
 size_flags_horizontal = 3
+offset_transform_enabled = true
+offset_transform_pivot_ratio = Vector2(0, 1)
 Size = 12
-Buildings = Dictionary[Vector2i, String]({
+Buildings = {
 Vector2i(1, 1): "Basic House",
 Vector2i(2, 2): "Double House",
 Vector2i(4, 4): "Large Park",
 Vector2i(8, 3): "Transformator Building",
 Vector2i(8, 8): "Small Factory"
-})
-Overlays = Dictionary[Vector2i, int]({
+}
+Overlays = {
 Vector2i(0, 0): 9,
 Vector2i(1, 1): 1
-})
-Arrows = Dictionary[Vector2i, Dictionary]({
+}
+Arrows = {
 Vector2i(8, 3): {
 "color": Color(0.47058824, 0.2627451, 0.12156863, 1),
 "end": Vector2i(1, 1)
 }
-})
+}
+
+[connection signal="renamed" from="." to="." method="_on_renamed"]

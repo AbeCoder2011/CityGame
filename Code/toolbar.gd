@@ -6,4 +6,4 @@ func _on_achievements_pressed() -> void:
 
 
 func _on_book_pressed() -> void:
-	$"../InfoBook".visible = !$"../InfoBook".visible
+	$"../InfoBook/Open_Close_Anim".play("open")

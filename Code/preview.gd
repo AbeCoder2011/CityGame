@@ -21,14 +21,12 @@ var arrow_texture = preload("res://Assets/arrow.png")
 		UpdateOverlays()
 @export var Arrows : Dictionary = {}:
 	set(value):
-		print(value)
 		Arrows = value
 		UpdateArrows()
 
 func Update():
 	$Buildings/Buildings.clear()
 	for pos in Buildings:
-		print(Buildings)
 		$Buildings/Buildings.set_cell(pos,0,Global.BuildingData[Buildings[pos]]["atlas_coords"])
 
 func UpdateMap():
@@ -53,7 +51,6 @@ func UpdateOverlays():
 	for o in $Overlays.get_children():
 		o.queue_free()
 	for overlay in Overlays.keys():
-		print("oooo")
 		var rect : ColorRect = ColorRect.new()
 		rect.color = Color(.5,.5,.5,.6)
 		rect.position = Vector2(overlay * 32) - Vector2(Overlays[overlay] * 32,Overlays[overlay] * 32) - Vector2(2,2)
@@ -62,7 +59,6 @@ func UpdateOverlays():
 		$Overlays.add_child(rect)
 		
 func UpdateArrows():
-	print(Arrows)
 	for n in $Arrows.get_children():
 		n.queue_free()
 	for start in Arrows.keys():
@@ -76,7 +72,6 @@ func UpdateArrows():
 		arrow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
 		arrow.position = Vector2(data["end"] * 32) + Vector2(8,8)
 		arrow.rotation = Vector2(start).direction_to(data["end"]).angle() + PI
-		print(Vector2(start * 32) + Vector2(16,16))
 		line.add_point(Vector2(data["end"] * 32) + Vector2(16,16))
 		line.add_point(Vector2(start * 32) + Vector2(16,16))
 		line.end_cap_mode = Line2D.LINE_CAP_ROUND

@@ -199,7 +199,6 @@ func RenderPage(content_node:Control,target_page:int):
 				content_node.get_node("CatBuildings").InitCategory(CategoryStarters[d.get(1)],CategoryStarters[end],d.get(1))
 
 func FlipToPage(new_page:int):
-	print("aa")
 	if not 0 <= new_page or not new_page <= MAX_PAGE:
 		return
 	if new_page == page:
