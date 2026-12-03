@@ -3728,11 +3728,11 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 
 [node name="Preview" parent="UI/InfoBook/LeftPage/Content" unique_id=1184455577 instance=ExtResource("27_wijgc")]
 layout_mode = 0
-Buildings = Dictionary[String, Vector2i]({
-"Basic House": Vector2i(0, 0),
-"Large Thermal Power Plant": Vector2i(5, 2),
-"Small Supermarket": Vector2i(2, 1)
-})
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="RightPage" type="TextureRect" parent="UI/InfoBook" unique_id=341794204]
 custom_minimum_size = Vector2(15.845, 0)
