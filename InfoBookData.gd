@@ -104,14 +104,44 @@ var BuildingData = {
 			}
 		}
 	}, "Small Supermarket":{
-		"desc":"A small supermarket supplying goods to nearby people. It gives 0.5 coins for every person around.",
-		"example1":{"size":3,"map":1,"scale":2.0,"buildings":{
+		"desc":"A small supermarket supplying goods to nearby people. It gives 0.5 coins for every person within one tile.",
+		"example1":{"size":4,"map":1,"scale":2.0,"buildings":{
 			Vector2i(1,1):"Small Supermarket",
 			Vector2i(1,2):"Basic House",
 			},"overlays":{
 				Vector2(1,1):1,
 			},"arrows":{
 				Vector2i(1,2):{"end":Vector2i(1,1),"color":Color("7dad5fff")},
+			}
+		}
+	}, "Large Supermarket":{
+		"desc":"A large supermarket supplying goods to people in a wider range. It gives 0.75 coins for every person within three tiles.",
+		"example1":{"size":7,"map":1,"scale":2.0,"buildings":{
+			Vector2i(1,1):"Large Supermarket",
+			Vector2i(3,2):"Basic House",
+			Vector2i(4,2):"Double House",
+			Vector2i(3,4):"Small Apartment Complex",
+			},"overlays":{
+				Vector2(2,2):3,
+			},"arrows":{
+				Vector2i(3,2):{"end":Vector2i(1,1),"color":Color("7dad5fff")},
+				Vector2i(4,2):{"end":Vector2i(1,1),"color":Color("7dad5fff")},
+				Vector2i(3,4):{"end":Vector2i(1,1),"color":Color("7dad5fff")},
+			}
+		}
+	}, "Restaurant":{
+		"desc":"A small restaurant that makes dishes for citizens within 5 tiles. It requires three things to bake goods:\n - It requires flour from nearby mills within 4 tiles\n - It needs meat from butchers within 4 tiles.\n - It requires products from factories within 4 tiles.",
+		"example1":{"size":7,"map":1,"scale":2.0,"buildings":{
+			Vector2i(1,1):"Large Supermarket",
+			Vector2i(3,2):"Basic House",
+			Vector2i(4,2):"Double House",
+			Vector2i(3,4):"Small Apartment Complex",
+			},"overlays":{
+				Vector2(2,2):3,
+			},"arrows":{
+				Vector2i(3,2):{"end":Vector2i(1,1),"color":Color("7dad5fff")},
+				Vector2i(4,2):{"end":Vector2i(1,1),"color":Color("7dad5fff")},
+				Vector2i(3,4):{"end":Vector2i(1,1),"color":Color("7dad5fff")},
 			}
 		}
 	}
