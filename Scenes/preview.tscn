@@ -2295,6 +2295,7 @@ scale = Vector2(2, 2)
 tile_set = SubResource("TileSet_sfrw1")
 
 [node name="Arrows" type="Control" parent="." unique_id=1911852183]
+texture_repeat = 2
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
