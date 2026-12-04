@@ -73,6 +73,7 @@ func _ready() -> void:
 		if Global.Difficulty <= 2:
 			for n in starter_buildings:
 				$Buildings.NewBuilding(n["name"],n["pos"],false)
+		$Buildings.NewBuilding("Town Hall", Vector2i(0,0), false)
 		$DecisionManager.time_until_next_decision = 10
 		$Areas.GenerateAreas()
 		

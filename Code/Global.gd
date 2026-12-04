@@ -39,6 +39,10 @@ const BuildingData := {
 		"atlas_coords": Vector2i(0,12),
 		"cost": 0
 	},
+	"Town Hall":{
+		"atlas_coords": Vector2i(19, 0),
+		"cost": 0,
+	},
 	# --- Housing
 	"Basic House":{
 		"atlas_coords": Vector2i(0,0),
