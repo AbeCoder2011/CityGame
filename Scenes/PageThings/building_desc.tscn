@@ -25,7 +25,7 @@ func Update(nam:String):
 	$HBoxContainer/Preview3.hide()
 	if data.has(\"example1\"):
 		$HBoxContainer/Preview.show()
-		$HBoxContainer/Preview.offset_transform_scale = Vector2(data[\"example1\"].get(\"scale\",1.0),data[\"example1\"].get(\"scale\",1.0))
+		$HBoxContainer/Preview.scale_offset = data[\"example1\"].get(\"scale\",1.0)
 		$HBoxContainer/Preview.Size = data[\"example1\"][\"size\"]
 		$HBoxContainer/Preview.Map = data[\"example1\"][\"map\"]
 		$HBoxContainer/Preview.Buildings = data[\"example1\"][\"buildings\"]
@@ -33,7 +33,7 @@ func Update(nam:String):
 		$HBoxContainer/Preview.Arrows = data[\"example1\"][\"arrows\"]
 	if data.has(\"example2\"):
 		$HBoxContainer/Preview2.show()
-		$HBoxContainer/Preview2.offset_transform_scale = Vector2(data[\"example2\"].get(\"scale\",1.0),data[\"example2\"].get(\"scale\",1.0))
+		$HBoxContainer/Preview2.scale_offset = data[\"example2\"].get(\"scale\",1.0)
 		$HBoxContainer/Preview2.Size = data[\"example2\"][\"size\"]
 		$HBoxContainer/Preview2.Map = data[\"example2\"][\"map\"]
 		$HBoxContainer/Preview2.Buildings = data[\"example2\"][\"buildings\"]
@@ -41,7 +41,7 @@ func Update(nam:String):
 		$HBoxContainer/Preview2.Arrows = data[\"example2\"][\"arrows\"]
 	if data.has(\"example3\"):
 		$HBoxContainer/Preview3.show()
-		$HBoxContainer/Preview3.offset_transform_scale = Vector2(data[\"example3\"].get(\"scale\",1.0),data[\"example3\"].get(\"scale\",1.0))
+		$HBoxContainer/Preview3.scale_offset = data[\"example3\"].get(\"scale\",1.0)
 		$HBoxContainer/Preview3.Size = data[\"example3\"][\"size\"]
 		$HBoxContainer/Preview3.Map = data[\"example3\"][\"map\"]
 		$HBoxContainer/Preview3.Buildings = data[\"example3\"][\"buildings\"]
@@ -81,8 +81,10 @@ label_settings = SubResource("LabelSettings_7oxx8")
 [node name="Desc" type="RichTextLabel" parent="." unique_id=27019464]
 layout_mode = 2
 size_flags_vertical = 3
+offset_transform_enabled = true
 bbcode_enabled = true
-text = "[font=res://Assets/Fonts/ShantellSans.ttf][color=black]The basic house"
+fit_content = true
+scroll_active = false
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1669537136]
 custom_minimum_size = Vector2(0, 150)
@@ -94,7 +96,6 @@ custom_minimum_size = Vector2(384, 384)
 custom_maximum_size = Vector2(384, 384)
 layout_mode = 2
 size_flags_horizontal = 3
-offset_transform_enabled = true
 offset_transform_pivot_ratio = Vector2(0, 1)
 Size = 12
 Buildings = {
@@ -121,7 +122,6 @@ custom_minimum_size = Vector2(384, 384)
 custom_maximum_size = Vector2(384, 384)
 layout_mode = 2
 size_flags_horizontal = 3
-offset_transform_enabled = true
 offset_transform_pivot_ratio = Vector2(0, 1)
 Size = 12
 Buildings = {
@@ -148,7 +148,6 @@ custom_minimum_size = Vector2(384, 384)
 custom_maximum_size = Vector2(384, 384)
 layout_mode = 2
 size_flags_horizontal = 3
-offset_transform_enabled = true
 offset_transform_pivot_ratio = Vector2(0, 1)
 Size = 12
 Buildings = {

@@ -25,15 +25,24 @@ var line_texture = preload("res://Assets/dot.png")
 		Arrows = value
 		UpdateArrows()
 
+var scale_offset : float = 1
+var processed = false
+
+func _ready() -> void:
+	processed = true
+
 func Update():
 	$Buildings/Buildings.clear()
 	for pos in Buildings:
 		$Buildings/Buildings.set_cell(pos,0,Global.BuildingData[Buildings[pos]]["atlas_coords"])
 
 func UpdateMap():
-	custom_minimum_size = Vector2(Size * 32,Size * 32)
-	custom_maximum_size = Vector2(Size * 32,Size * 32)
-	size = Vector2(Size * 32,Size * 32)
+	custom_minimum_size = Vector2(Size * 32,Size * 32) * scale_offset
+	custom_maximum_size = Vector2(Size * 32,Size * 32) * scale_offset
+	for n : Control in get_children():
+		n.scale = Vector2.ONE * scale_offset
+	if not processed:
+		return
 	for map in $Maps.get_children():
 		map.hide()
 	match Map:

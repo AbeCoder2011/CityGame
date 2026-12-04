@@ -4226,6 +4226,15 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 [node name="BuildingDesc" parent="UI/InfoBook/RightPage/Content" unique_id=889200385 instance=ExtResource("27_wijgc")]
 layout_mode = 1
 
+[node name="HBoxContainer" parent="UI/InfoBook/RightPage/Content/BuildingDesc" index="2" unique_id=1669537136]
+size_flags_vertical = 8
+
+[node name="Preview" parent="UI/InfoBook/RightPage/Content/BuildingDesc/HBoxContainer" index="0" unique_id=1184455577]
+custom_minimum_size = Vector2(268.8, 268.8)
+size_flags_horizontal = 2
+size_flags_vertical = 8
+offset_transform_visual_only = false
+
 [node name="Bookmarks" type="VBoxContainer" parent="UI/InfoBook" unique_id=650669179]
 layout_mode = 1
 anchors_preset = -1
