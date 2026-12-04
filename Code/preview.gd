@@ -74,21 +74,21 @@ func UpdateArrows():
 	for start in Arrows.keys():
 		var data = Arrows[start]
 		var line : Line2D = Line2D.new()
-		var arrow : TextureRect = TextureRect.new()
-		arrow.texture = arrow_texture
-		arrow.pivot_offset_ratio = Vector2(.5,.5)
-		arrow.size = Vector2(8,8)
-		arrow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		arrow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
-		arrow.position = Vector2(data["end"] * 32) + Vector2(8,8)
-		arrow.rotation = Vector2(start).direction_to(data["end"]).angle() + PI
+		#var arrow : TextureRect = TextureRect.new()
+		#arrow.texture = arrow_texture
+		#arrow.pivot_offset_ratio = Vector2(.5,.5)
+		#arrow.size = Vector2(8,8)
+		#arrow.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		#arrow.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+		#arrow.position = Vector2(data["end"] * 32) + Vector2(8,8)
+		#arrow.rotation = Vector2(start).direction_to(data["end"]).angle() + PI
 		line.add_point(Vector2(data["end"] * 32) + Vector2(16,16))
 		line.add_point(Vector2(start * 32) + Vector2(16,16))
 		line.end_cap_mode = Line2D.LINE_CAP_ROUND
 		line.begin_cap_mode = Line2D.LINE_CAP_ROUND
-		line.width = 2
-		line.add_child(arrow)
-		line.default_color = data.get("color",Color.BLACK)
+		line.width = 8
+		#line.add_child(arrow)
+		line.default_color = data.get("color",Color.RED)
 		line.set_texture(line_texture)
 		line.set_texture_mode(Line2D.LINE_TEXTURE_TILE)
 		$Arrows.add_child(line)

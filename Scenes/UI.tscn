@@ -4033,6 +4033,7 @@ layout_mode = 1
 
 [node name="Categories" parent="UI/InfoBook/BackPage/ContentL" unique_id=568918222 instance=ExtResource("24_bb0on")]
 layout_mode = 1
+anchors_preset = 15
 
 [node name="CatBuildings" parent="UI/InfoBook/BackPage/ContentL" unique_id=1940698691 instance=ExtResource("26_8blbl")]
 visible = false
@@ -4075,7 +4076,6 @@ layout_mode = 1
 [node name="Categories" parent="UI/InfoBook/BackPage/ContentR" unique_id=1955521925 instance=ExtResource("24_bb0on")]
 visible = false
 layout_mode = 0
-anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 grow_horizontal = 1
@@ -4132,6 +4132,7 @@ layout_mode = 1
 
 [node name="Categories" parent="UI/InfoBook/LeftPage/Content" unique_id=263347249 instance=ExtResource("24_bb0on")]
 layout_mode = 1
+anchors_preset = 15
 
 [node name="CatBuildings" parent="UI/InfoBook/LeftPage/Content" unique_id=1149061751 instance=ExtResource("26_8blbl")]
 visible = false
@@ -4212,7 +4213,6 @@ layout_mode = 1
 [node name="Categories" parent="UI/InfoBook/RightPage/Content" unique_id=592382466 instance=ExtResource("24_bb0on")]
 visible = false
 layout_mode = 0
-anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
 grow_horizontal = 1
