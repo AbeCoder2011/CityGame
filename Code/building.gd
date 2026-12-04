@@ -140,6 +140,8 @@ func UpdateData():
 
 func _on_pressed() -> void:
 	if Global.Tool == 2:
+		if building_name in Global.UnbreakableBuildings:
+			return
 		hide()
 		$"../../Camera".traumatize(0.22)
 		Global.Money += floor(Global.BuildingData[building_name]["cost"] / 2)

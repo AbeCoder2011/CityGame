@@ -130,7 +130,7 @@ var BuildingData = {
 			}
 		}
 	}, "Restaurant":{
-		"desc":"A small restaurant that makes dishes for citizens within 5 tiles. It requires three things to bake goods:\n - It requires flour from nearby mills within 4 tiles\n - It needs meat from butchers within 4 tiles.\n - It requires products from factories within 4 tiles.",
+		"desc":"A small restaurant that makes dishes for citizens within 5 tiles. It follows this formula: min(meat, flour, products) * 0.05 * log(min(meat, flour, products)+1) / log(1.1)\n It requires three things to bake goods:\n - It requires flour from nearby mills within 4 tiles\n - It needs meat from butchers within 4 tiles.\n - It requires products from factories within 4 tiles.",
 		"example1":{"size":7,"map":1,"scale":2.0,"buildings":{
 			Vector2i(1,1):"Large Supermarket",
 			Vector2i(3,2):"Basic House",

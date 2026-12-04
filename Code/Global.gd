@@ -34,6 +34,8 @@ const IconTilemap = preload("res://Assets/icons.png")
 
 const AroundTiles = [Vector2i.LEFT,Vector2i.RIGHT,Vector2i.UP,Vector2i.DOWN]
 
+const UnbreakableBuildings = ["Town Hall"]
+
 const BuildingData := {
 	"None":{
 		"atlas_coords": Vector2i(0,12),

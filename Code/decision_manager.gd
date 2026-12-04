@@ -15,6 +15,9 @@ var buffs = {}
 var open_decision
 
 func DecreaseDecisionTime():
+	# No
+	return
+	
 	time_until_next_decision -= 1
 	if time_until_next_decision <= 0:
 		NewDecision()

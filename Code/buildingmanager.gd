@@ -810,7 +810,7 @@ func CalculateBuildingOutput(nam,pos,node) -> Array:
 			var meat = SumProperty(pos, size, ["Butcher"], 4, "meat",[],true)
 			var flour = SumProperty(pos, size, ["Mill"], 4, "flour",[],true)
 			var products = SumProperty(pos, size, ["Small Factory","Large Factory"], 4, "products",[],true)
-			return [{"money": pop * (min(meat, flour, products) * 0.05) * log(min(meat, flour, products)+1) / log(1.1)},{"population":pop,"products":products,"meat":meat,"flour":flour}]
+			return [{"money": pop * min(meat, flour, products) * 0.05 * log(min(meat, flour, products)+1) / log(1.1)},{"population":pop,"products":products,"meat":meat,"flour":flour}]
 		"Luxury Restaurant":
 			var poor_tourists = SumProperty(pos, size, ["Small Motel","Small Roadside Hotel","Medium Hotel","Large Hotel"], 5, "tourists")
 			var rich_tourists = SumProperty(pos, size, ["Luxury Hotel","Large Luxury Hotel"], 5, "tourists")
