@@ -4103,6 +4103,7 @@ stretch_mode = 4
 [node name="InfoBook" type="Control" parent="UI" unique_id=2043286930]
 z_index = 1005
 layout_mode = 1
+anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
