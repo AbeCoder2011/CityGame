@@ -13,7 +13,17 @@ func _ready() -> void:
 		if b.name in [\"Title\"]:
 			continue
 		else:
+			print(b.name)
 			b.pressed.connect($\"../../..\".FlipToPage.bind($\"../../..\".CategoryPages[b.name.to_lower()]))
+			b.mouse_entered.connect($\"../../../LeftPage/Content/CatDesc\".ShowBuildingText.bind(b.name))
+			b.mouse_entered.connect($\"../../../RightPage/Content/CatDesc\".ShowBuildingText.bind(b.name))
+			b.mouse_entered.connect($\"../../../BackPage/ContentL/CatDesc\".ShowBuildingText.bind(b.name))
+			b.mouse_entered.connect($\"../../../BackPage/ContentR/CatDesc\".ShowBuildingText.bind(b.name))
+			b.mouse_exited.connect($\"../../../LeftPage/Content/CatDesc\".Hide)
+			b.mouse_exited.connect($\"../../../RightPage/Content/CatDesc\".Hide)
+			b.mouse_exited.connect($\"../../../BackPage/ContentL/CatDesc\".Hide)
+			b.mouse_exited.connect($\"../../../BackPage/ContentR/CatDesc\".Hide)
+			
 "
 
 [sub_resource type="LabelSettings" id="LabelSettings_o2ick"]

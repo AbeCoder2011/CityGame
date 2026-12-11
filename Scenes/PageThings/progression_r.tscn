@@ -1,0 +1,300 @@
+[gd_scene format=3 uid="uid://spogg08xyoxg"]
+
+[ext_resource type="Texture2D" uid="uid://chbvr14ee60q1" path="res://Assets/Tilesheets/BuildingTiles/tiles.png" id="1_wdt6x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m380l"]
+atlas = ExtResource("1_wdt6x")
+region = Rect2(112, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45jp6"]
+atlas = ExtResource("1_wdt6x")
+region = Rect2(112, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6a8d"]
+atlas = ExtResource("1_wdt6x")
+region = Rect2(80, 32, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qaaxh"]
+atlas = ExtResource("1_wdt6x")
+region = Rect2(48, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vjpis"]
+atlas = ExtResource("1_wdt6x")
+region = Rect2(192, 64, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t5os4"]
+atlas = ExtResource("1_wdt6x")
+region = Rect2(0, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_028uv"]
+atlas = ExtResource("1_wdt6x")
+region = Rect2(96, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8e8fk"]
+atlas = ExtResource("1_wdt6x")
+region = Rect2(128, 64, 32, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6lb63"]
+atlas = ExtResource("1_wdt6x")
+region = Rect2(192, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o1e3h"]
+atlas = ExtResource("1_wdt6x")
+region = Rect2(128, 32, 32, 32)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_6lb63"]
+load_path = "res://.godot/imported/dot.png-ff580c3e6efaeb1f85cef86f8d493903.ctex"
+
+[node name="ProgressionR" type="VBoxContainer" unique_id=1921603466]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="." unique_id=1685078765]
+texture_repeat = 2
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Building" type="TextureRect" parent="Control" unique_id=2067687453]
+z_index = 1
+layout_mode = 0
+offset_left = 10.0
+offset_top = 16.0
+offset_right = 70.0
+offset_bottom = 76.0
+texture = SubResource("AtlasTexture_m380l")
+
+[node name="Building3" type="TextureRect" parent="Control" unique_id=694640800]
+z_index = 1
+layout_mode = 0
+offset_left = 125.0
+offset_top = 16.0
+offset_right = 185.0
+offset_bottom = 76.0
+texture = SubResource("AtlasTexture_45jp6")
+stretch_mode = 4
+
+[node name="Building4" type="TextureRect" parent="Control" unique_id=185996795]
+z_index = 1
+layout_mode = 0
+offset_left = 268.0
+offset_top = 16.0
+offset_right = 328.0
+offset_bottom = 76.0
+texture = SubResource("AtlasTexture_q6a8d")
+stretch_mode = 4
+
+[node name="Building7" type="TextureRect" parent="Control" unique_id=1528453917]
+z_index = 1
+layout_mode = 0
+offset_left = 61.0
+offset_top = 307.0
+offset_right = 121.0
+offset_bottom = 367.0
+texture = SubResource("AtlasTexture_qaaxh")
+stretch_mode = 4
+
+[node name="Building8" type="TextureRect" parent="Control" unique_id=1449119605]
+z_index = 1
+layout_mode = 0
+offset_left = 300.0
+offset_top = 311.0
+offset_right = 360.0
+offset_bottom = 371.0
+texture = SubResource("AtlasTexture_vjpis")
+stretch_mode = 4
+
+[node name="Building9" type="TextureRect" parent="Control" unique_id=1206870142]
+z_index = 1
+layout_mode = 0
+offset_left = 336.0
+offset_top = 308.0
+offset_right = 396.0
+offset_bottom = 368.0
+texture = SubResource("AtlasTexture_t5os4")
+stretch_mode = 4
+
+[node name="Building10" type="TextureRect" parent="Control" unique_id=1678161945]
+z_index = 1
+layout_mode = 0
+offset_left = 188.0
+offset_top = 401.0
+offset_right = 248.0
+offset_bottom = 461.0
+texture = SubResource("AtlasTexture_028uv")
+stretch_mode = 4
+
+[node name="Building11" type="TextureRect" parent="Control" unique_id=325385829]
+z_index = 1
+layout_mode = 0
+offset_left = 157.0
+offset_top = 537.0
+offset_right = 277.0
+offset_bottom = 597.0
+texture = SubResource("AtlasTexture_8e8fk")
+stretch_mode = 4
+
+[node name="Building5" type="TextureRect" parent="Control" unique_id=878603599]
+z_index = 1
+layout_mode = 0
+offset_left = 365.0
+offset_top = 16.0
+offset_right = 485.0
+offset_bottom = 136.0
+texture = SubResource("AtlasTexture_6lb63")
+stretch_mode = 4
+
+[node name="Building6" type="TextureRect" parent="Control" unique_id=1517614908]
+z_index = 1
+layout_mode = 0
+offset_left = 161.0
+offset_top = 144.0
+offset_right = 281.0
+offset_bottom = 264.0
+texture = SubResource("AtlasTexture_o1e3h")
+stretch_mode = 4
+
+[node name="Line" type="Line2D" parent="Control" unique_id=1440382228]
+texture_repeat = 2
+position = Vector2(-61, -55)
+points = PackedVector2Array(174, 26, 88, 77)
+width = 8.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("CompressedTexture2D_6lb63")
+texture_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line13" type="Line2D" parent="Control" unique_id=1566009067]
+texture_repeat = 2
+position = Vector2(-61, -55)
+points = PackedVector2Array(278, 609, 278, 487)
+width = 8.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("CompressedTexture2D_6lb63")
+texture_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line5" type="Line2D" parent="Control" unique_id=953510004]
+texture_repeat = 2
+position = Vector2(-61, -55)
+points = PackedVector2Array(251, 25, 218, 81)
+width = 8.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("CompressedTexture2D_6lb63")
+texture_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line6" type="Line2D" parent="Control" unique_id=1245499842]
+texture_repeat = 2
+position = Vector2(-61, -55)
+points = PackedVector2Array(324, 26, 354, 81)
+width = 8.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("CompressedTexture2D_6lb63")
+texture_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line7" type="Line2D" parent="Control" unique_id=1955044121]
+texture_repeat = 2
+position = Vector2(-61, -55)
+points = PackedVector2Array(400, 25, 492, 80)
+width = 8.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("CompressedTexture2D_6lb63")
+texture_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line2" type="Line2D" parent="Control" unique_id=800416424]
+texture_repeat = 2
+position = Vector2(-134, 63)
+points = PackedVector2Array(173, 6, 354, 128)
+width = 8.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("CompressedTexture2D_6lb63")
+texture_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line8" type="Line2D" parent="Control" unique_id=972861533]
+texture_repeat = 2
+position = Vector2(-134, 63)
+points = PackedVector2Array(290, -3, 354, 128)
+width = 8.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("CompressedTexture2D_6lb63")
+texture_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line9" type="Line2D" parent="Control" unique_id=44261645]
+texture_repeat = 2
+position = Vector2(-134, 63)
+points = PackedVector2Array(433, -2, 354, 128)
+width = 8.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("CompressedTexture2D_6lb63")
+texture_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line10" type="Line2D" parent="Control" unique_id=765211719]
+texture_repeat = 2
+position = Vector2(-134, 63)
+points = PackedVector2Array(555, 26, 354, 128)
+width = 8.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("CompressedTexture2D_6lb63")
+texture_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line3" type="Line2D" parent="Control" unique_id=278722978]
+texture_repeat = 2
+position = Vector2(39, 208)
+points = PackedVector2Array(173, 28, 52, 103)
+width = 8.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("CompressedTexture2D_6lb63")
+texture_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line4" type="Line2D" parent="Control" unique_id=1788446625]
+texture_repeat = 2
+position = Vector2(37, 301)
+points = PackedVector2Array(187, -90, 287, 9)
+width = 8.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("CompressedTexture2D_6lb63")
+texture_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line11" type="Line2D" parent="Control" unique_id=1558187806]
+texture_repeat = 2
+position = Vector2(37, 301)
+points = PackedVector2Array(51, 40, 152, 122)
+width = 8.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("CompressedTexture2D_6lb63")
+texture_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2
+
+[node name="Line12" type="Line2D" parent="Control" unique_id=1970699714]
+texture_repeat = 2
+position = Vector2(37, 301)
+points = PackedVector2Array(289, 56, 183, 133)
+width = 8.0
+default_color = Color(0, 0, 0, 1)
+texture = SubResource("CompressedTexture2D_6lb63")
+texture_mode = 1
+begin_cap_mode = 2
+end_cap_mode = 2

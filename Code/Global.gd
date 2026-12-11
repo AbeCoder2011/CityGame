@@ -134,7 +134,7 @@ const BuildingData := {
 	"Mill":{
 		"atlas_coords": Vector2i(3,2),
 		"cost": 5000,
-		"description": "Processes wheat for nearby bakeries. Uses wheat from nearby wheatfield (within [b]five[/b] tiles) to create flour."
+		"description": "Processes wheat for nearby bakeries. Uses wheat from nearby wheatfield (within [b]one[/b] tile) to create flour."
 	},
 	"Animal Farm":{
 		"atlas_coords": Vector2i(4,3),

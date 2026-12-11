@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://bag5eyofh7h7s"]
+
+[ext_resource type="Texture2D" uid="uid://chbvr14ee60q1" path="res://Assets/Tilesheets/BuildingTiles/tiles.png" id="1_1dqds"]
+[ext_resource type="FontFile" uid="uid://t2li8qxrgvi3" path="res://Assets/Fonts/ShantellSans.ttf" id="2_6q3ya"]
+
+[sub_resource type="GDScript" id="GDScript_topou"]
+script/source = "extends VBoxContainer
+
+const Texts = {
+	\"Housing\":\"Housing is the most important category of them all. It gives people a roof over their head, and gives population you can use to generate income.\",
+	\"Shops\":\"Shops are the second most important thing in your city. They serve one purpose: earning income. Some buildings give flat income for the amount of citizens nearby, but buildings often need resources supplied to them in order to work.\",
+	\"Power\":\"Power is is used to deliver electricity to your city. Power is moved using transformator buildings, which all connect to a global power network. When a housing building is supplied with power, it's population will double.\",
+	\"Nature\":\"Parks can be placed near housing to make more people move into buildings. They are good things to place inbetween buildings, to ensure people won't get unhappy.\",
+	\"Industry\":\"Industry is the heavy part of the production industry. Industry should commonly be kept away from housing, since citizens will not be happy with industry around.\",
+	\"Transport\":\"Transport is used to transport goods and citizens. Goods can be transported using trains, but those need rails to interconnect them. Tourists can be transported using metros, which don't need to be connected.\",
+	\"Entertainment\":\"Entertainment is used to entertain your citzens. It can be placed near housing to drastically increase their happiness.\",
+}
+
+const Icons = {
+	\"Housing\":Rect2(0,0,16,16),
+	\"Shops\":Rect2(0,32,16,16),
+	\"Power\":Rect2(0,64,16,16),
+	\"Nature\":Rect2(32,96,16,16),
+	\"Industry\":Rect2(0,160,16,16),
+	\"Transport\":Rect2(272,48,16,16),
+	\"Entertainment\":Rect2(272,288,16,16),
+}
+
+func ShowBuildingText(nam:String) -> void:
+	print(nam)
+	$Text.text = Texts.get(nam,\"ddd\")
+	$H/Title.text = nam
+	$H/Icon.texture.region = Icons.get(nam,Rect2(0,0,0,0))
+	$H.show()
+	$Text.show()
+
+func Hide():
+	$H.hide()
+	$Text.hide()
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m380l"]
+atlas = ExtResource("1_1dqds")
+region = Rect2(272, 288, 16, 16)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7oxx8"]
+font = ExtResource("2_6q3ya")
+font_size = 32
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_3hipq"]
+font = ExtResource("2_6q3ya")
+font_size = 24
+font_color = Color(0, 0, 0, 1)
+
+[node name="CatDesc" type="VBoxContainer" unique_id=1160765925]
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_topou")
+
+[node name="H" type="HBoxContainer" parent="." unique_id=799808756]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Icon" type="TextureRect" parent="H" unique_id=194631610]
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+texture = SubResource("AtlasTexture_m380l")
+
+[node name="Title" type="Label" parent="H" unique_id=1614756453]
+layout_mode = 2
+text = "Housing"
+label_settings = SubResource("LabelSettings_7oxx8")
+
+[node name="Text" type="Label" parent="." unique_id=1723935520]
+custom_minimum_size = Vector2(236.87, 0)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Housing is the most important category of them all. It gives people a roof over their head, and gives population you can use to generate income."
+label_settings = SubResource("LabelSettings_3hipq")
+autowrap_mode = 3
+text_overrun_behavior = 1

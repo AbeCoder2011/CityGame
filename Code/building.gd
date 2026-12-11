@@ -64,6 +64,7 @@ func display_income(i:float):
 
 
 func _on_mouse_enter() -> void:
+	return
 	$Info.show()
 	$Lines.show()
 	UpdateData()

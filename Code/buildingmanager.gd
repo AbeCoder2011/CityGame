@@ -12,6 +12,7 @@ var AllFishingBoats = []
 var AllFishingDocks = []
 var AllMetroStations = []
 var AllAirportTerminals = []
+var TownHall = {}
 
 var Rails : Dictionary[Vector2i, Dictionary] = {}
 var DestroyedBuildings = []
@@ -123,19 +124,21 @@ func RegisterBuilding(nam:String,location:Vector2i,node:Node2D):
 			for offset in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
 				if Rails.has(location + offset):
 					Rails[location + offset]["node"].UpdateRailSprite()
-	
+		"Town Hall":
+			TownHall = this_b
 	return this_b
 
 func NewBuilding(nam:String, location:Vector2i,check_unlocks=true):
 	var node = SpawnBuilding(nam,location)
 	var this_b = RegisterBuilding(nam,location,node)
-	
 	$"..".CheckBuildingUnlocks(GetBuildingAmounts())
 	if check_unlocks:
 		$"../UI".CheckBuildingUnlocks()
+	
 	if nam == "Rail" or nam == "Train Station":
 		RefreshStationNetworks()
 	housing_edited = false
+	
 	for n in GetRecomputePath(this_b):
 		RecomputeBuilding(n)
 	if housing_edited:
@@ -512,7 +515,6 @@ func Tick():
 				$"..".AddHappinessDebuff(-debuff_val,debuff_len,"Destroyed Housing")
 				CalculateHapiness()
 				RecomputePopulation()
-				
 			match n["name"]:
 				"Transformator Building":
 					AllPowerRelatedBuildings.erase(n)
@@ -536,6 +538,9 @@ func Tick():
 				"Airport Terminal":
 					AllAirportTerminals.erase(n)
 					AirportUsages.erase(n["pos"])
+				"Town Hall":
+					# Hopefully not ever going to happen...
+					TownHall = {}
 			if is_instance_valid(n["node"]):
 				n["node"].queue_free()
 			housing_edited = false
@@ -606,7 +611,9 @@ func GetRecomputePath(this_b:Dictionary,not_self = false,dont_recompute_stations
 	if affected.is_empty():
 		return [] if not_self else [this_b]
 	var next_updates := [] if not_self else [this_b]
-	
+	if this_b["name"] in HOUSING_NAMES:
+		if not TownHall == {}:
+			next_updates.append(TownHall)
 	if this_b["name"] in ["Metro Station", "Large Metro Station"] and not dont_recompute_metros:
 		for b in AllMetroStations:
 			for n in GetRecomputePath(b,false,true,true):
@@ -755,8 +762,8 @@ func CalculateBuildingOutput(nam,pos,node) -> Array:
 			return [{"money": 0.75 * pop * (1 + 0.25 * products)},{"population":pop,"products":products}]
 
 		"Mill":
-			var wheat = Count_Terrain_Nearby(pos, Vector2i(1, 1), 5, 5, true)
-			return [{"flour": wheat},{"wheat":wheat}]
+			var wheat = Count_Terrain_Nearby(pos, Vector2i(1, 1), 5, 1, true)
+			return [{"flour": wheat * 15},{"wheat":wheat}]
 		
 		"Electronics Store":
 			var pop = SumProperty(pos, size, HOUSING_NAMES, 3, "population")
@@ -922,5 +929,8 @@ func CalculateBuildingOutput(nam,pos,node) -> Array:
 		"Oil Rig":
 			var oil = Count_Hiddenlayer_Nearby(pos,1) * 10
 			return [{"oil":oil}]
+		"Town Hall":
+			var pop = Global.Population
+			return [{"money":pop * 0.25 }]
 		_:
 			return [{}]

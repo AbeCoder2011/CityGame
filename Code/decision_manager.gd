@@ -18,16 +18,16 @@ func DecreaseDecisionTime():
 	# No
 	return
 	
-	time_until_next_decision -= 1
-	if time_until_next_decision <= 0:
-		NewDecision()
-		time_until_next_decision = randi_range(45,180)
-	for n in decision_buffs:
-		n["duration"] -= 1
-		if n["duration"] <= 0:
-			decision_buffs.erase(n)
-			UpdateBuffs()
-	$"../UI".UpdateIncome()
+	#time_until_next_decision -= 1
+	#if time_until_next_decision <= 0:
+		#NewDecision()
+		#time_until_next_decision = randi_range(45,180)
+	#for n in decision_buffs:
+		#n["duration"] -= 1
+		#if n["duration"] <= 0:
+			#decision_buffs.erase(n)
+			#UpdateBuffs()
+	#$"../UI".UpdateIncome()
 
 func UpdateBuffs():
 	buffs = {}

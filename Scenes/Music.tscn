@@ -4,9 +4,7 @@
 script/source = "extends AudioStreamPlayer
 
 var songs: Array[AudioStream] = [
-	preload(\"res://Assets/Music/Bleeping Demo.mp3\"),
-	preload(\"res://Assets/Music/Pleasant Porridge.mp3\"),
-	preload(\"res://Assets/Music/Funky Boxstep.mp3\"),
+	preload(\"res://Assets/Music/CityScape-01.wav\"),
 ]
 
 var last_song_index := -1

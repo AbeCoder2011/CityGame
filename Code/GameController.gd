@@ -24,7 +24,7 @@ func _ready() -> void:
 	$UI.UpdateAchievements()
 	Global.SetCurrentFrameTime()
 	$UI.SetLoadProgress("Setting Values...",0)
-	Global.Money = {1:300,2:200,3:100,4:70,5:70}[Global.Difficulty]
+	Global.Money = {1:100,2:50,3:50,4:0,5:0}[Global.Difficulty]
 	Global.Population = 0
 	Global.Happiness = 100
 	Global.BuildingUses = {}
@@ -69,11 +69,6 @@ func _ready() -> void:
 			for n in Global.BuildingData.keys():
 				get_node("/root/Main").UnlockedBuildings[n] = true
 			get_node("/root/Main/UI").CheckBuildingUnlocks()
-		
-		if Global.Difficulty <= 2:
-			for n in starter_buildings:
-				$Buildings.NewBuilding(n["name"],n["pos"],false)
-		$Buildings.NewBuilding("Town Hall", Vector2i(0,0), false)
 		$DecisionManager.time_until_next_decision = 10
 		$Areas.GenerateAreas()
 		
@@ -92,6 +87,7 @@ func _ready() -> void:
 		$"Terrain".world_seed = s
 		$"Terrain".Generate()
 		
+		GenerateStartingCity()
 		await finished
 		$"UI".SetLoadProgress("Generating Terrain...",100)
 		await get_tree().process_frame
@@ -125,6 +121,42 @@ func _ready() -> void:
 		#modulate = Color(.27,.27,.27)
 	#else:
 		#modulate = Color(1,1,1)
+
+func GenerateStartingCity() -> void:
+	# Find location for town hall
+	var origin = FindOriginPointTile(Vector2i.ZERO)
+	$Buildings.NewBuilding("Town Hall", origin, false)
+	# set random gens
+	var rand = RandomNumberGenerator.new()
+	rand.seed = $Terrain.world_seed
+	for x in range(origin.x - 2,origin.x + 3):
+		for y in range(origin.y - 2,origin.y + 3):
+			if origin == Vector2i(x,y):
+				continue
+			if $Terrain.get_tile(origin + Vector2i(x,y)) in [1,7]:
+				continue
+			var diff = origin - Vector2i(x,y)
+			var dist = Vector2i.ZERO.distance_to(diff)
+			if rand.randf() > (dist / {1:3,2:2.5,3:2.5,4:2,5:1.8}[Global.Difficulty]):
+				match rand.randi_range(0,2):
+					0:
+						$Buildings.NewBuilding("Small Supermarket", origin + Vector2i(x,y), false)
+					1,2:
+						$Buildings.NewBuilding("Basic House", origin + Vector2i(x,y), false)
+
+func FindOriginPointTile(pos:Vector2i) -> Vector2i:
+	if not Rect2(-3,-3,6,6).has_point(pos):
+		return Vector2i(9,9)
+	if $Terrain.get_tile(pos) not in [1,7]:
+		return pos
+	else:
+		for n in $Terrain.get_surrounding_cells(pos):
+			var ret = FindOriginPointTile(n)
+			if not is_same(ret,Vector2i(9,9)):
+				return ret
+		return Vector2i(9,9)
+
+	
 
 func UpdateCityStats():
 	$UI.UpdateCityStats()

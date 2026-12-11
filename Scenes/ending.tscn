@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://wfk6bi2k8krb"]
+
+[ext_resource type="Script" uid="uid://yp6ns8gc2orq" path="res://Code/Camera.gd" id="1_5jm55"]
+
+[node name="Ending" type="Control" unique_id=1149994023]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Cam" type="Camera2D" parent="." unique_id=1558748771]
+script = ExtResource("1_5jm55")

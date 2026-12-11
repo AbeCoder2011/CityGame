@@ -8,7 +8,7 @@ var line_texture = preload("res://Assets/dot.png")
 	set(value):
 		Size = value
 		UpdateMap()
-@export_range(1,5) var Map : int = 1:
+@export_range(1,6) var Map : int = 1:
 	set(value):
 		Map = value
 		UpdateMap()
@@ -34,7 +34,10 @@ func _ready() -> void:
 func Update():
 	$Buildings/Buildings.clear()
 	for pos in Buildings:
-		$Buildings/Buildings.set_cell(pos,0,Global.BuildingData[Buildings[pos]]["atlas_coords"])
+		if Buildings[pos] == "Fishing Dock":
+			$Buildings/Buildings.set_cell(pos,0,Global.BuildingData[Buildings[pos]]["atlas_coords"],TileSetAtlasSource.TRANSFORM_TRANSPOSE | TileSetAtlasSource.TRANSFORM_FLIP_H)
+		else:
+			$Buildings/Buildings.set_cell(pos,0,Global.BuildingData[Buildings[pos]]["atlas_coords"])
 
 func UpdateMap():
 	custom_minimum_size = Vector2(Size * 32,Size * 32) * scale_offset
@@ -56,6 +59,8 @@ func UpdateMap():
 			$Maps/Map4.show()
 		5:
 			$Maps/Map5.show()
+		6:
+			$Maps/Map6.show()
 
 func UpdateOverlays():
 	for o in $Overlays.get_children():
@@ -69,6 +74,8 @@ func UpdateOverlays():
 		$Overlays.add_child(rect)
 		
 func UpdateArrows():
+	if not processed:
+		return
 	for n in $Arrows.get_children():
 		n.queue_free()
 	for start in Arrows.keys():

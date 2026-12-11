@@ -148,11 +148,11 @@ func FlipPage(dir:int):
 	
 	match dir:
 		-1:
-			$LeftPage.z_index = 1
-			$RightPage.z_index = 0
-		1:
-			$LeftPage.z_index = 0
+			$LeftPage.z_index = 2
 			$RightPage.z_index = 1
+		1:
+			$LeftPage.z_index = 1
+			$RightPage.z_index = 2
 
 
 func CheckPageFlip(dir:int) -> bool:
@@ -187,7 +187,7 @@ func RenderPage(content_node:Control,target_page:int):
 				content_node.get_node("Building/Desc").source_text = GenerateBuildingText(d.get(1))
 		"categories":
 			if d[-1] == "R":
-				pass
+				content_node.get_node("CatDesc").show()
 			else:
 				content_node.get_node("Categories").show()
 		"cat":
@@ -197,7 +197,17 @@ func RenderPage(content_node:Control,target_page:int):
 				content_node.get_node("CatBuildings").show()
 				var end = CategoryStarters.keys()[CategoryStarters.keys().find(d.get(1)) + 1]
 				content_node.get_node("CatBuildings").InitCategory(CategoryStarters[d.get(1)],CategoryStarters[end],d.get(1))
-
+		"main page":
+			if d[-1] == "R":
+				pass
+			else:
+				content_node.get_node("MainPage").show()
+		"progression":
+			if d[-1] == "R":
+				content_node.get_node("ProgressionR").show()
+			else:
+				content_node.get_node("Progression").show()
+			
 func FlipToPage(new_page:int):
 	if not 0 <= new_page or not new_page <= MAX_PAGE:
 		return
@@ -207,12 +217,12 @@ func FlipToPage(new_page:int):
 	past_midpoint = false
 	if new_page > page:
 		flipping = 1
-		$LeftPage.z_index = 0
-		$RightPage.z_index = 1
+		$LeftPage.z_index = 1
+		$RightPage.z_index = 2
 	else:
 		flipping = -1
-		$LeftPage.z_index = 1
-		$RightPage.z_index = 0
+		$LeftPage.z_index = 2
+		$RightPage.z_index = 1
 	page = new_page
 	RenderPage($BackPage/ContentL,page)
 	RenderPage($BackPage/ContentR,page + 1)

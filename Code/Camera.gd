@@ -1,4 +1,7 @@
 extends Camera2D
+
+@export var NoMove : bool = false
+
 var right_clicked = false
 
 var trauma = 0.0
@@ -16,6 +19,8 @@ func traumatize(amount):
 	trauma = min(trauma + amount, 0.2)
 
 func _ready() -> void:
+	if NoMove:
+		return
 	limit_left = - Global.GameSettings.get("map_size",20) * 288 - 144
 	limit_right = Global.GameSettings.get("map_size",20) * 288 + 144
 	limit_top = - Global.GameSettings.get("map_size",20) * 288 - 144
@@ -23,6 +28,8 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if NoMove:
+		return
 	var dir = Vector2(Input.get_axis("left","right"),Input.get_axis("up","down")).normalized()
 	position += dir * Global.Settings.get("camera_speed",12) / zoom.x
 	var vp_size = get_viewport_rect().size / zoom
@@ -32,6 +39,8 @@ func _physics_process(_delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if NoMove:
+		return
 	if event.is_action("zoom_out") and event.is_pressed():
 		var mouse_pos = get_local_mouse_position()
 		zoom *= 1 / 1.2

@@ -11,6 +11,9 @@ script/source = "extends VBoxContainer
 		#printerr(\"HELLPPP\")
 	#name = \"BuildingDesc\"
 
+func GoPage(building:String):
+	$\"../../..\".FlipToPage($\"../../..\".BuildingPages[building])
+
 func Update(nam:String):
 	if not InfoBookData.BuildingData.has(nam):
 		printerr(\"%s has no current entry in InfoBookData. Skipping.\" % nam)
@@ -52,17 +55,24 @@ func Update(nam:String):
 
 func _on_renamed() -> void:
 	return
-	printerr(\"HELP HELP IK WORDT GERENAMED!@@!@!@!@@!\")
-	printerr(\"HELP HELP IK WORDT GERENAMED!@@!@!@!@@!\")
-	printerr(\"HELP HELP IK WORDT GERENAMED!@@!@!@!@@!\")
-	printerr(\"HELP HELP IK WORDT GERENAMED!@@!@!@!@@!\")
-	printerr(\"HELP HELP IK WORDT GERENAMED!@@!@!@!@@!\")
 "
 
 [sub_resource type="LabelSettings" id="LabelSettings_7oxx8"]
 font = ExtResource("1_l857a")
 font_size = 24
 font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="GDScript" id="GDScript_l857a"]
+script/source = "extends RichTextLabel
+
+
+
+func _ready() -> void:
+	connect(\"meta_clicked\", handle)
+
+func handle(argument:String):
+	$\"..\".GoPage(argument.replace(\"_\",\" \"))
+"
 
 [node name="BuildingDesc" type="VBoxContainer" unique_id=449264417]
 anchors_preset = 15
@@ -85,11 +95,13 @@ offset_transform_enabled = true
 bbcode_enabled = true
 fit_content = true
 scroll_active = false
+script = SubResource("GDScript_l857a")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1669537136]
 custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 theme_override_constants/separation = 16
+alignment = 1
 
 [node name="Preview" parent="HBoxContainer" unique_id=1184455577 instance=ExtResource("2_qmu1a")]
 custom_minimum_size = Vector2(384, 384)

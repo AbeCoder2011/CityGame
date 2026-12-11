@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bpemooucwy37t"]
+
+[ext_resource type="FontFile" uid="uid://t2li8qxrgvi3" path="res://Assets/Fonts/ShantellSans.ttf" id="1_s0w83"]
+[ext_resource type="Texture2D" uid="uid://yie4is614q0d" path="res://Assets/Book.png" id="2_vx1r4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7oxx8"]
+font = ExtResource("1_s0w83")
+font_size = 29
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o2ick"]
+atlas = ExtResource("2_vx1r4")
+region = Rect2(75, 97, 55, 19)
+
+[node name="MainPage" type="VBoxContainer" unique_id=84756497]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="." unique_id=1549869100]
+layout_mode = 2
+text = "Secrets of CityBuilding"
+label_settings = SubResource("LabelSettings_7oxx8")
+horizontal_alignment = 1
+
+[node name="Text" type="RichTextLabel" parent="." unique_id=1636156825]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[font=res://Assets/Fonts/ShantellSans.ttf][font_size=16][color=black]If you bought this book, you probably either just started managing your own city, or you are planning to. Luckily for you, I wrote this book to help you achieve just that. It is full with handy tips and detailed descriptions of buildings, perfect for someone hoping to learn or improve in citybuilding. "
+fit_content = true
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1997169500]
+layout_mode = 2
+size_flags_vertical = 3
+texture = SubResource("AtlasTexture_o2ick")
+expand_mode = 2
+stretch_mode = 5

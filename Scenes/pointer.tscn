@@ -65,6 +65,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 script = SubResource("GDScript_o2ick")
 
 [node name="Pointer" type="TextureRect" parent="." unique_id=1795291113]
@@ -75,6 +76,7 @@ rotation = 1.5707964
 pivot_offset_ratio = Vector2(0.5, 0)
 offset_transform_enabled = true
 offset_transform_rotation = -1.5707964
+mouse_filter = 2
 texture = SubResource("AtlasTexture_r71lk")
 expand_mode = 1
 stretch_mode = 5
@@ -85,6 +87,7 @@ offset_left = -500.0
 offset_top = -500.0
 offset_right = 500.0
 offset_bottom = 500.0
+mouse_filter = 2
 texture = SubResource("GradientTexture2D_o2ick")
 
 [node name="ColorRect2" type="ColorRect" parent="." unique_id=2136897439]
@@ -93,6 +96,7 @@ offset_left = -5250.0
 offset_top = -6500.0
 offset_right = -500.0
 offset_bottom = 5250.0
+mouse_filter = 2
 color = Color(0, 0, 0, 0.47058824)
 
 [node name="ColorRect4" type="ColorRect" parent="." unique_id=2058825707]
@@ -101,6 +105,7 @@ offset_left = -500.0
 offset_top = -6250.0
 offset_right = 500.0
 offset_bottom = -500.0
+mouse_filter = 2
 color = Color(0, 0, 0, 0.47058824)
 
 [node name="ColorRect5" type="ColorRect" parent="." unique_id=232966395]
@@ -109,6 +114,7 @@ offset_left = -500.0
 offset_top = 500.0
 offset_right = 500.0
 offset_bottom = 5250.0
+mouse_filter = 2
 color = Color(0, 0, 0, 0.47058824)
 
 [node name="ColorRect3" type="ColorRect" parent="." unique_id=1056315641]
@@ -117,4 +123,5 @@ offset_left = 500.0
 offset_top = -6250.0
 offset_right = 5250.0
 offset_bottom = 5250.0
+mouse_filter = 2
 color = Color(0, 0, 0, 0.47058824)
